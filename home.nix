@@ -17,4 +17,10 @@
   home.stateVersion = "25.05";
 
   programs.home-manager.enable = true;
+  
+  programs.git = {
+  enable = true;
+  userName = "Nicolò Chiarello";
+  userEmail = "chiarello.nicolo1@gmail.com";
+  };
 }
