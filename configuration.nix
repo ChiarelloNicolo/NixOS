@@ -5,34 +5,31 @@
 { inputs, config, pkgs, ... }:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-      inputs.home-manager.nixosModules.home-manager
-    ];
-
+  imports = [
+    ./hardware-configuration.nix
+    inputs.home-manager.nixosModules.home-manager
+  ];
 
   home-manager = {
     extraSpecialArgs = { inherit inputs; };
-    users = {
-      nick = import ./home.nix;
-    };
+    users = { nick = import ./home.nix; };
   };
   # Bootloader.
   boot.loader.grub.enable = true;
   boot.loader.grub.device = "/dev/vda";
   boot.loader.grub.useOSProber = true;
 
-  boot.initrd.luks.devices."luks-e4f966b2-47af-4ab7-a98f-76d530340a20".device = "/dev/disk/by-uuid/e4f966b2-47af-4ab7-a98f-76d530340a20";
+  boot.initrd.luks.devices."luks-e4f966b2-47af-4ab7-a98f-76d530340a20".device =
+    "/dev/disk/by-uuid/e4f966b2-47af-4ab7-a98f-76d530340a20";
   # Setup keyfile
-  boot.initrd.secrets = {
-    "/boot/crypto_keyfile.bin" = null;
-  };
+  boot.initrd.secrets = { "/boot/crypto_keyfile.bin" = null; };
 
   boot.loader.grub.enableCryptodisk = true;
 
-  boot.initrd.luks.devices."luks-3991005b-0771-40be-a245-f6fde4eb9420".keyFile = "/boot/crypto_keyfile.bin";
-  boot.initrd.luks.devices."luks-e4f966b2-47af-4ab7-a98f-76d530340a20".keyFile = "/boot/crypto_keyfile.bin";
+  boot.initrd.luks.devices."luks-3991005b-0771-40be-a245-f6fde4eb9420".keyFile =
+    "/boot/crypto_keyfile.bin";
+  boot.initrd.luks.devices."luks-e4f966b2-47af-4ab7-a98f-76d530340a20".keyFile =
+    "/boot/crypto_keyfile.bin";
   networking.hostName = "nixos"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
@@ -75,7 +72,7 @@
     isNormalUser = true;
     description = "Nicolo' Chiarello";
     extraGroups = [ "networkmanager" "wheel" ];
-    packages = with pkgs; [];
+    packages = with pkgs; [ ];
   };
 
   # Allow unfree packages
@@ -123,7 +120,7 @@
   programs.hyprland = {
     enable = true;
     xwayland.enable = true;
- };
+  };
 
- nix.settings.experimental-features = ["nix-command" "flakes"];
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
 }

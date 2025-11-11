@@ -7,21 +7,18 @@
   };
 
   outputs = { self, nixpkgs, ... }@inputs:
-  let
-    system = "x86_64-linux";
-    pkgs = import nixpkgs {
-      inherit system;
-      config = {
-        allowUnfree = true;
+    let
+      system = "x86_64-linux";
+      pkgs = import nixpkgs {
+        inherit system;
+        config = { allowUnfree = true; };
       };
-    };
-  in
-  {
+    in {
 
-    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-       specialArgs = { inherit inputs system; };
-       modules = [ ./configuration.nix ];
-    };
+      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit inputs system; };
+        modules = [ ./configuration.nix ];
+      };
 
-  };
+    };
 }
