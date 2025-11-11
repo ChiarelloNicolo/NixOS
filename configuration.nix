@@ -83,7 +83,6 @@
   environment.systemPackages = with pkgs; [
     neovim
     wget
-    git
     kitty
     waybar
     wofi
