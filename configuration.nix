@@ -84,7 +84,6 @@
     neovim
     wget
     kitty
-    waybar
     wofi
     firefox
     openssh
@@ -119,7 +118,10 @@
   programs.hyprland = {
     enable = true;
     xwayland.enable = true;
+    withUWSM = true;
   };
 
+  programs.hyprlock.enable = true;
+  programs.waybar.enable = true;
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 }
