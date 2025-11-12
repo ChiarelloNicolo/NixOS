@@ -4,7 +4,7 @@
   home.username = "nick";
   home.homeDirectory = "/home/nick";
 
-  home.packages = [ pkgs.fastfetch ];
+  home.packages = with pkgs; [ fastfetch ];
 
   home.sessionVariables = { EDITOR = "nvim"; };
 
@@ -19,4 +19,11 @@
     userName = "Nicolò Chiarello";
     userEmail = "chiarello.nicolo1@gmail.com";
   };
+
+  programs.nixvim = {
+    enable = true;
+    colorschemes.catppuccin.enable = true;
+    plugins.lualine.enable = true;
+  };
+
 }
