@@ -1,6 +1,7 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 
 {
+  imports = [ inputs.nixvim.homeModules.nixvim ];
   home.username = "nick";
   home.homeDirectory = "/home/nick";
 
