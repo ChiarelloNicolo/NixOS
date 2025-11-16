@@ -5,7 +5,7 @@
   home.username = "nick";
   home.homeDirectory = "/home/nick";
 
-  home.packages = with pkgs; [ fastfetch kitty ];
+  home.packages = with pkgs; [ fastfetch ];
 
   home.sessionVariables = { EDITOR = "nvim"; };
 
@@ -34,6 +34,15 @@
     settings = {
       confirm_os_window_close = 0;
     };
+  };
+
+  programs.zsh = {
+    enable = true;
+    autocd = true;
+    enableCompletion = true;
+    autosuggestion.enable = true;
+    syntaxHighlighting.enable = true;
+    history.size = 10000;
   };
 
 }

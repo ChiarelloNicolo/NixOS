@@ -73,6 +73,7 @@
     isNormalUser = true;
     description = "Nicolo' Chiarello";
     extraGroups = [ "networkmanager" "wheel" ];
+    shell = pkgs.zsh;
   };
 
   # Allow unfree packages
@@ -121,6 +122,7 @@
 
   programs.hyprlock.enable = true;
   programs.waybar.enable = true;
+  programs.zsh.enable = true;
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nix.settings.auto-optimise-store = true;
   nix.gc = {
