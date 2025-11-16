@@ -5,7 +5,7 @@
   home.username = "nick";
   home.homeDirectory = "/home/nick";
 
-  home.packages = with pkgs; [ fastfetch ];
+  home.packages = with pkgs; [ fastfetch starship ];
 
   home.sessionVariables = { EDITOR = "nvim"; };
 
@@ -43,6 +43,8 @@
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
     history.size = 10000;
+    initContent = ''
+      eval "$(starship init zsh)"
+      '';
   };
-
 }
