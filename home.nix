@@ -1,11 +1,11 @@
-{ pkgs, inputs, ... }:
+{ pkgs, inputs, lib, ... }:
 
 {
   imports = [ inputs.nixvim.homeModules.nixvim ];
   home.username = "nick";
   home.homeDirectory = "/home/nick";
 
-  home.packages = with pkgs; [ fastfetch ];
+  home.packages = with pkgs; [ fastfetch kitty ];
 
   home.sessionVariables = { EDITOR = "nvim"; };
 
@@ -25,6 +25,13 @@
     enable = true;
     colorschemes.catppuccin.enable = true;
     plugins.lualine.enable = true;
+  };
+  
+  programs.kitty = lib.mkForce {
+    enable = true;
+    settings = {
+      confirm_os_window_close = 0;
+    };
   };
 
 }

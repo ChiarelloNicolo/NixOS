@@ -82,7 +82,6 @@
   # $ nix search wget
   environment.systemPackages = with pkgs; [
     wget
-    kitty
     wofi
     firefox
     openssh
