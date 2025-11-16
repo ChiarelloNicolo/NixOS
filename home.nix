@@ -17,8 +17,10 @@
 
   programs.git = {
     enable = true;
-    userName = "Nicolò Chiarello";
-    userEmail = "chiarello.nicolo1@gmail.com";
+    settings.user = {
+      name = "Nicolò Chiarello";
+      email = "chiarello.nicolo1@gmail.com";
+    };
   };
 
   programs.nixvim = {
