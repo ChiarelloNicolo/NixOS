@@ -28,12 +28,10 @@
     colorschemes.catppuccin.enable = true;
     plugins.lualine.enable = true;
   };
-  
+
   programs.kitty = lib.mkForce {
     enable = true;
-    settings = {
-      confirm_os_window_close = 0;
-    };
+    settings = { confirm_os_window_close = 0; };
   };
 
   programs.zsh = {
@@ -45,6 +43,6 @@
     history.size = 10000;
     initContent = ''
       eval "$(starship init zsh)"
-      '';
+    '';
   };
 }
