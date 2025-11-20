@@ -72,7 +72,7 @@
   users.users.nick = {
     isNormalUser = true;
     description = "Nicolo' Chiarello";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [ "networkmanager" "wheel" "pipewire" "video" "audio" ];
     shell = pkgs.zsh;
   };
 
@@ -123,5 +123,13 @@
     automatic = true;
     dates = "weekly";
     options = "--delete-older-than 20d";
+  };
+
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    pulse.enable = true;
+    jack.enable = true;
+    wireplumber.enable = true;
   };
 }
