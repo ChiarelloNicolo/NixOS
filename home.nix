@@ -25,8 +25,8 @@
 
   programs.nixvim = {
     enable = true;
-    colorschemes.catppuccin.enable = true;
-    plugins.lualine.enable = true;
+    plugin.lazy.enable = true;
+
   };
 
   programs.kitty = lib.mkForce {
