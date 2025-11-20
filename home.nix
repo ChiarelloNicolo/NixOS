@@ -80,5 +80,6 @@
     enableZshIntegration = true;
   };
 
+  services.swaync.enable = true;
 
 }
