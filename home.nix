@@ -45,4 +45,16 @@
       eval "$(starship init zsh)"
     '';
   };
+
+  programs.hyprlock = {
+    enable = true;
+    settings = {
+      general = {
+        hide_cursor = false;
+        grace = 5;
+      };
+    };
+  };
+
+  programs.waybar.enable = true;
 }

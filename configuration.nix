@@ -115,8 +115,7 @@
     withUWSM = true;
   };
 
-  programs.hyprlock.enable = true;
-  programs.waybar.enable = true;
+  security.pam.services.hyprlock = { };
   programs.zsh.enable = true;
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nix.settings.auto-optimise-store = true;
