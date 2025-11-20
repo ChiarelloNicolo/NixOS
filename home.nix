@@ -5,7 +5,7 @@
   home.username = "nick";
   home.homeDirectory = "/home/nick";
 
-  home.packages = with pkgs; [ fastfetch starship ];
+  home.packages = with pkgs; [ fastfetch starship bat keepassxc htop hyprshot];
 
   home.sessionVariables = { EDITOR = "nvim"; };
 
@@ -57,4 +57,22 @@
   };
 
   programs.waybar.enable = true;
+
+  programs.eza = {
+    enable = true;
+    colors = "auto";
+    enableZshIntegration = true;
+    git = true;
+  };
+
+  programs.fzf = {
+    enable = true;
+    enableZshIntegration = true;
+  };
+
+  programs.lazygit = {
+    enable = true;
+    enableZshIntegration = true;
+  };
+
 }
