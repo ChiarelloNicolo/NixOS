@@ -1,11 +1,11 @@
-{ pkgs, inputs, lib, ... }:
+{ pkgs, inputs, ... }:
 
 {
   imports = [ inputs.nixvim.homeModules.nixvim ];
   home.username = "nick";
   home.homeDirectory = "/home/nick";
 
-  home.packages = with pkgs; [ fastfetch starship bat keepassxc htop hyprshot];
+  home.packages = with pkgs; [ fastfetch starship bat keepassxc htop hyprshot ];
 
   home.sessionVariables = { EDITOR = "nvim"; };
 
