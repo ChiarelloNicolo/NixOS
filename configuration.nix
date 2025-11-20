@@ -9,6 +9,7 @@
   imports = [
     ./hardware-configuration.nix
     inputs.home-manager.nixosModules.home-manager
+    ./guest.nix
   ];
 
   home-manager = {
@@ -127,8 +128,6 @@
     wireplumber.enable = true;
   };
 
-  # VM guest services
-  services.qemuGuest.enable = true;
-  services.spice-vdagentd.enable = true;  # enable copy and paste between host and guest
+  guest.enable = true;
 
 }
