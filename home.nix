@@ -25,7 +25,7 @@
 
   programs.nixvim = {
     enable = true;
-    plugin.lazy.enable = true;
+    plugins.lazy.enable = true;
 
   };
 

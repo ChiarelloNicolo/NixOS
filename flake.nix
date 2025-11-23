@@ -26,7 +26,7 @@
         config = { allowUnfree = true; };
       };
     in {
-      nixosConfigurations.nixos = pkgs.lib.nixosSystem {
+      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs system; };
         modules = [ ./configuration.nix ];
       };
