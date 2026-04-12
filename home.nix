@@ -81,5 +81,15 @@
   };
 
   services.swaync.enable = true;
+  wayland.windowManager.hyprland = {
+    enable = true;
+    package = null;
+    portalPackage = null;
 
+    settings = {
+      input = {
+        kb_layout = "it";
+      };  
+    };
+  };
 }

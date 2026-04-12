@@ -11,12 +11,7 @@
       url = "github:nix-community/nixvim";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    hyprland = {
-      url = "github:hyprwm/Hyprland";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-  };
+ };
 
   outputs = { self, nixpkgs, ... }@inputs:
     let
@@ -27,7 +22,7 @@
       };
     in {
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs system; };
+        specialArgs = { inherit inputs system pkgs; };
         modules = [ ./configuration.nix ];
       };
 
