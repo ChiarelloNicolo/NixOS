@@ -1,6 +1,13 @@
-# Ignore build outputs from performing a nix-build or `nix build` command
+# Nix build outputs
 result
 result-*
 
-# Ignore automatically generated direnv output
+# Development environment
 .direnv
+.envrc
+
+# Editor/IDE
+*~
+*.swp
+*.swo
+.DS_Store
