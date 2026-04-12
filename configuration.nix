@@ -1,11 +1,6 @@
-# Edit this configuration file to define what should be installed on
-# your system.  Help is available in the configuration.nix(5) man page
-# and in the NixOS manual (accessible by running ‘nixos-help’).
-
 { inputs, pkgs, ... }:
 
 {
-
   imports = [
     ./hardware-configuration.nix
     inputs.home-manager.nixosModules.home-manager
@@ -14,9 +9,10 @@
 
   home-manager = {
     extraSpecialArgs = { inherit inputs; };
-    users = { nick = import ./home.nix; };
+    users.nick = import ./home.nix;
   };
-  # Bootloader.
+
+  # Bootloader
   boot.loader.grub.enable = true;
   boot.loader.grub.device = "/dev/vda";
   boot.loader.grub.useOSProber = true;
@@ -24,7 +20,9 @@
   boot.initrd.luks.devices."luks-e4f966b2-47af-4ab7-a98f-76d530340a20".device =
     "/dev/disk/by-uuid/e4f966b2-47af-4ab7-a98f-76d530340a20";
   # Setup keyfile
-  boot.initrd.secrets = { "/boot/crypto_keyfile.bin" = null; };
+  boot.initrd.secrets = {
+    "/boot/crypto_keyfile.bin" = null;
+  };
 
   boot.loader.grub.enableCryptodisk = true;
 
@@ -32,14 +30,9 @@
     "/boot/crypto_keyfile.bin";
   boot.initrd.luks.devices."luks-e4f966b2-47af-4ab7-a98f-76d530340a20".keyFile =
     "/boot/crypto_keyfile.bin";
-  networking.hostName = "nixos"; # Define your hostname.
-  # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
-  # Configure network proxy if necessary
-  # networking.proxy.default = "http://user:password@proxy:port/";
-  # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
-
-  # Enable networking
+  # Networking
+  networking.hostName = "nixos";
   networking.networkmanager.enable = true;
 
   # Set your time zone.
@@ -60,65 +53,38 @@
     LC_TIME = "it_IT.UTF-8";
   };
 
-  # Configure keymap in X11
-  services.xserver.xkb = {
-    layout = "it";
-    variant = "";
-  };
-
-  # Configure console keymap
+  # Keymap configuration
+  services.xserver.xkb.layout = "it";
   console.keyMap = "it";
 
-  # Define a user account. Don't forget to set a password with ‘passwd’.
+  # User account
   users.users.nick = {
     isNormalUser = true;
-    description = "Nicolo' Chiarello";
+    description = "Nicolò Chiarello";
     extraGroups = [ "networkmanager" "wheel" "pipewire" "video" "audio" ];
     shell = pkgs.zsh;
   };
 
-  # Allow unfree packages
-  # nixpkgs.config.allowUnfree = true;
+  # System packages (minimal set - most user packages go in home.nix)
+  environment.systemPackages = with pkgs; [
+    wget
+    nixfmt-rfc101
+    nil
+  ];
 
-  # List packages installed in system profile. To search, run:
-  # $ nix search wget
-  environment.systemPackages = with pkgs; [ wget wofi firefox openssh ];
+  # Programs and services
 
-  # Some programs need SUID wrappers, can be configured further or are
-  # started in user sessions.
-  # programs.mtr.enable = true;
-  # programs.gnupg.agent = {
-  #   enable = true;
-  #   enableSSHSupport = true;
-  # };
+  # Shell and terminal
+  programs.zsh.enable = true;
 
-  # List services that you want to enable:
-
-  # Enable the OpenSSH daemon.
-  # services.openssh.enable = true;
-
-  # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
-  # Or disable the firewall altogether.
-  # networking.firewall.enable = false;
-
-  system.stateVersion = "25.05";
+  # Display server and window manager
   programs.hyprland = {
     enable = true;
     xwayland.enable = true;
   };
+  security.pam.services.hyprlock = {};
 
-  security.pam.services.hyprlock = { };
-  programs.zsh.enable = true;
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
-  nix.settings.auto-optimise-store = true;
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    options = "--delete-older-than 20d";
-  };
-
+  # Audio
   services.pipewire = {
     enable = true;
     alsa.enable = true;
@@ -127,6 +93,21 @@
     wireplumber.enable = true;
   };
 
+  # Services
   guest.enable = true;
+  services.openssh.enable = true;
+  services.vscode-server.enable = true;
 
+  # Nix configuration
+  nix.settings = {
+    experimental-features = [ "nix-command" "flakes" ];
+    auto-optimise-store = true;
+  };
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 20d";
+  };
+
+  system.stateVersion = "25.05";
 }

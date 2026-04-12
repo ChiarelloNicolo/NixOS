@@ -1,5 +1,5 @@
 {
-  description = "Nicolò's NixOS configuration flake";
+  description = "Nicolò's NixOS configuration with flakes and home-manager";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -11,20 +11,35 @@
       url = "github:nix-community/nixvim";
       inputs.nixpkgs.follows = "nixpkgs";
     };
- };
+    vscode-server = {
+      url = "github:nix-community/nixos-vscode-server";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
 
-  outputs = { self, nixpkgs, ... }@inputs:
+  outputs =
+    { self
+    , nixpkgs
+    , home-manager
+    , nixvim
+    , vscode-server
+    , ...
+    }@inputs:
     let
       system = "x86_64-linux";
       pkgs = import nixpkgs {
         inherit system;
-        config = { allowUnfree = true; };
+        config.allowUnfree = true;
       };
-    in {
+    in
+    {
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs system pkgs; };
-        modules = [ ./configuration.nix ];
+        inherit system;
+        specialArgs = { inherit inputs pkgs; };
+        modules = [
+          ./configuration.nix
+          vscode-server.nixosModules.default
+        ];
       };
-
     };
 }

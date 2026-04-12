@@ -2,22 +2,32 @@
 
 {
   imports = [ inputs.nixvim.homeModules.nixvim ];
-  home.username = "nick";
-  home.homeDirectory = "/home/nick";
 
-  home.packages = with pkgs; [ fastfetch starship bat keepassxc htop hyprshot ];
+  home = {
+    username = "nick";
+    homeDirectory = "/home/nick";
 
-  home.sessionVariables = { EDITOR = "nvim"; };
+    packages = with pkgs; [
+      fastfetch
+      starship
+      bat
+      keepassxc
+      htop
+      hyprshot
+      wofi
+      firefox
+      claude-code
+    ];
 
-  home.file = { };
-
-  home.stateVersion = "25.05";
+    sessionVariables = { EDITOR = "nvim"; };
+    stateVersion = "25.05";
+  };
 
   programs.home-manager.enable = true;
 
   programs.git = {
     enable = true;
-    settings.user = {
+    user = {
       name = "Nicolò Chiarello";
       email = "chiarello.nicolo1@gmail.com";
     };
@@ -26,12 +36,11 @@
   programs.nixvim = {
     enable = true;
     plugins.lazy.enable = true;
-
   };
 
   programs.kitty = {
     enable = true;
-    settings = { confirm_os_window_close = 0; };
+    settings.confirm_os_window_close = 0;
   };
 
   programs.zsh = {
@@ -56,7 +65,10 @@
     };
   };
 
-  programs.waybar.enable = true;
+  programs.waybar = {
+    enable = true;
+    # Add waybar configuration here
+  };
 
   programs.eza = {
     enable = true;
@@ -81,15 +93,11 @@
   };
 
   services.swaync.enable = true;
+
   wayland.windowManager.hyprland = {
     enable = true;
     package = null;
     portalPackage = null;
-
-    settings = {
-      input = {
-        kb_layout = "it";
-      };  
-    };
+    settings.input.kb_layout = "it";
   };
 }
