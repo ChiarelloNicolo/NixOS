@@ -1,13 +1,21 @@
-{ lib, config, ... }:
-let cfg = config.guest;
+{
+  lib,
+  config,
+  ...
+}:
+with lib; let
+  cfg = config.guest;
 in {
-  options = {
-    guest.enable =
-      lib.mkEnableOption "Enable guest services for virtual machines";
+  options.guest = {
+    enable = mkEnableOption "Enable Virtual Machine guest services (qemu, spice)";
   };
 
-  config = lib.mkIf cfg.enable {
-    services.qemuGuest.enable = true;
-    services.spice-vdagentd.enable = true;
+  config = mkIf cfg.enable {
+    services = {
+      qemuGuest.enable = true;
+      spice-vdagentd.enable = true;
+      spice-webdavd.enable = true;
+      spice-autorandr.enable = true;
+    };
   };
 }

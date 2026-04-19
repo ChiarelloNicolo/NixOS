@@ -8,7 +8,7 @@
   ];
 
   home-manager = {
-    extraSpecialArgs = { inherit inputs; };
+    extraSpecialArgs = { inherit inputs pkgs; };
     users.nick = import ./home.nix;
   };
 
@@ -34,6 +34,11 @@
   # Networking
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
+
+  # Noctalia support services
+  hardware.bluetooth.enable = true;
+  services.power-profiles-daemon.enable = true;
+  services.upower.enable = true;
 
   # Set your time zone.
   time.timeZone = "Europe/Rome";
@@ -61,15 +66,22 @@
   users.users.nick = {
     isNormalUser = true;
     description = "Nicolò Chiarello";
-    extraGroups = [ "networkmanager" "wheel" "pipewire" "video" "audio" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+      "pipewire"
+      "video"
+      "audio"
+    ];
     shell = pkgs.zsh;
   };
 
   # System packages (minimal set - most user packages go in home.nix)
   environment.systemPackages = with pkgs; [
     wget
-    nixfmt-rfc101
+    nixfmt
     nil
+    uv
   ];
 
   # Programs and services
@@ -82,7 +94,14 @@
     enable = true;
     xwayland.enable = true;
   };
-  security.pam.services.hyprlock = {};
+
+  programs.nix-ld.enable = true;
+  programs.nix-ld.libraries = with pkgs; [
+    # Add any missing dynamic libraries for unpackaged programs
+    # here, NOT in environment.systemPackages
+  ];
+
+  security.pam.services.hyprlock = { };
 
   # Audio
   services.pipewire = {
@@ -93,6 +112,17 @@
     wireplumber.enable = true;
   };
 
+  services.greetd = {
+    enable = false;
+    settings = rec {
+      initial_session = {
+        command = "${pkgs.tuigreet}/bin/tuigreet --cmd start-hyprland --user-menu";
+        user = "greeter";
+      };
+      default_session = initial_session;
+    };
+  };
+
   # Services
   guest.enable = true;
   services.openssh.enable = true;
@@ -100,8 +130,15 @@
 
   # Nix configuration
   nix.settings = {
-    experimental-features = [ "nix-command" "flakes" ];
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
     auto-optimise-store = true;
+    extra-substituters = [ "https://noctalia.cachix.org" ];
+    extra-trusted-public-keys = [
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+    ];
   };
   nix.gc = {
     automatic = true;
