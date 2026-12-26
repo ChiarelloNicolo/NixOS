@@ -18,6 +18,19 @@
       htop
       firefox
       claude-code
+
+      # CLI tools
+      fd
+      duf
+      sd
+      pv
+      tealdeer
+      wl-clipboard
+
+      # Desktop apps
+      meld
+      pavucontrol
+      zenity
     ];
     sessionVariables.EDITOR = "nvim";
     stateVersion = "26.11";
@@ -52,9 +65,15 @@
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
     history.size = 10000;
+    historySubstringSearch.enable = true;
   };
 
   programs.starship.enable = true;
+
+  programs.zoxide = {
+    enable = true;
+    enableZshIntegration = true;
+  };
 
   programs.eza = {
     enable = true;

@@ -2,6 +2,13 @@
 { pkgs, ... }:
 
 {
+  imports = [ ./printing.nix ];
+
+  # GNOME Keyring, unlocked with the password typed at the greeter.
+  services.gnome.gnome-keyring.enable = true;
+  security.pam.services.greetd.enableGnomeKeyring = true;
+  programs.seahorse.enable = true;
+
   services.displayManager.noctalia-greeter = {
     enable = true;
     settings = {
@@ -58,5 +65,14 @@
   };
   security.rtkit.enable = true;
 
-  fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
+  fonts.packages = with pkgs; [
+    noto-fonts
+    noto-fonts-cjk-sans
+    noto-fonts-color-emoji
+    dejavu_fonts
+    liberation_ttf
+    nerd-fonts.jetbrains-mono
+    nerd-fonts.meslo-lg
+    nerd-fonts.fantasque-sans-mono
+  ];
 }
