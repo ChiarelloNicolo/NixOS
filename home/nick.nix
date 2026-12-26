@@ -20,6 +20,10 @@
   };
 
   programs.home-manager.enable = true;
+
+  # The service is started by the NixOS module; this only writes the config.
+  programs.noctalia.enable = true;
+
   
   xdg.configFile = {
     umbriel = {
