@@ -9,6 +9,8 @@
       user.default = "nick";
       keyboard.layout = "it";
     };
+    # Lets Noctalia sync its appearance to the greeter without a password.
+    passwordlessSyncUsers = [ "nick" ];
   };
 
   programs.umbriel.enable = true;
@@ -20,8 +22,32 @@
     recommendedServices.enable = true;
   };
 
+  # Opens the firewall ports (TCP and UDP 1714-1764).
+  programs.kdeconnect.enable = true;
+
+  # External monitor brightness over DDC/CI (brightness.enable_ddcutil).
+  hardware.i2c.enable = true;
+  users.users.nick.extraGroups = [ "i2c" ];
+
+  # Needed by the Noctalia GTK theme template.
+  programs.dconf.enable = true;
+
   # Luciole file manager; gvfs provides trash, removable and network drives.
-  environment.systemPackages = [ pkgs.luciole ];
+  environment.systemPackages = with pkgs; [
+    luciole
+    adw-gtk3
+    capitaine-cursors # cursor theme set in umbriel.toml
+    ddcutil
+    # Plugin dependencies: phone-connect
+    glib # gdbus
+    sshfs
+    # file-search
+    jq
+    ncdu
+    ripgrep
+    # default-apps
+    xdg-utils
+  ];
   services.gvfs.enable = true;
   services.udisks2.enable = true;
 
