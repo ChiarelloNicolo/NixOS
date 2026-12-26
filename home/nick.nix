@@ -4,6 +4,7 @@
   imports = [
     inputs.nixvim.homeModules.nixvim
     ./noctalia
+    ./umbriel
   ];
 
   home = {
@@ -23,11 +24,6 @@
   };
 
   programs.home-manager.enable = true;
-
-  xdg.configFile.umbriel = {
-    source = ../dotfiles/umbriel;
-    recursive = true;
-  };
 
   programs.git = {
     enable = true;
