@@ -1,0 +1,21 @@
+[plugin_settings."nightwatch75/file-search"]
+show_hidden = true
+
+[plugin_settings."yuuto/arch-updater"]
+aur_helper = "paru"
+auto_check_hours = 1
+config_diff_tool = "meld %a %b"
+config_merge_tool = "meld %mine %merged %theirs"
+terminal = "kitty"
+
+[plugins]
+enabled = [
+    "noctalia/umbriel-companion",
+    "noctalia/notes",
+    "noctalia/translator",
+    "noctalia/kaomoji",
+    "thaer99ob/default-apps",
+    "nightwatch75/file-search",
+    "yuuto/arch-updater",
+    "icefish/phone-connect"
+]

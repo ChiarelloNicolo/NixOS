@@ -20,18 +20,19 @@
   };
 
   programs.home-manager.enable = true;
-
-  # The service is started by the NixOS module; this only writes the config.
-  programs.noctalia = {
-    enable = true;
-    settings = {
-      bar.main.position = "top";
-      # Authentication prompts for privileged actions.
-      shell.polkit_agent = true;
+  
+  xdg.configFile = {
+    umbriel = {
+      source = ../dotfiles/umbriel;
+      recursive = true;
     };
-  };
 
-  xdg.configFile."umbriel/config.toml".source = ./umbriel.toml;
+    noctalia = {
+      source = ../dotfiles/noctalia;
+      recursive = true;
+    };
+
+  };
 
   programs.git = {
     enable = true;

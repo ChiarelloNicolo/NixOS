@@ -1,0 +1,55 @@
+[bar.default]
+capsule = true
+capsule_fill = "surface_container"
+center = [ "clock", "active_window" ]
+end = [ "media", "tray", "widget", "privacy", "group:status", "phone-connect", "notifications" ]
+radius = 10
+start = [ "workspaces", "wallpaper", "bar" ]
+widget_spacing = 3
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border_width = 1.0
+    enabled = true
+    fill = "surface_container"
+    id = "status"
+    members = [ "network", "bluetooth", "volume", "brightness", "battery", "power_profile" ]
+    opacity = 1.0
+    padding = 6.0
+
+[widget.bar]
+type = "noctalia/umbriel-companion:bar"
+
+[widget.bluetooth]
+hide_when_no_connected_device = true
+
+[widget.brightness]
+peek = true
+
+[widget.clock]
+anchor = true
+format = "{:%~a %d/%m  %H:%M}"
+
+[widget.media]
+peek = true
+hide_when_no_media = true
+
+[widget.network]
+peek = true
+
+[widget.phone-connect]
+type = "icefish/phone-connect:bar"
+
+[widget.privacy]
+hide_inactive = true
+
+[widget.tray]
+drawer = true
+
+[widget.volume]
+peek = true
+
+[widget.widget]
+hide_on_empty = true
+type = "yuuto/arch-updater:widget"

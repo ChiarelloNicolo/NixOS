@@ -1,0 +1,47 @@
+[brightness]
+enable_ddcutil = true
+minimum_brightness = 0.19999999552965164
+
+[calendar]
+
+[control_center.calendar]
+show_events_card = false
+
+[[control_center.shortcuts]]
+type = "wifi"
+
+[[control_center.shortcuts]]
+type = "bluetooth"
+
+[[control_center.shortcuts]]
+type = "nightlight"
+
+[[control_center.shortcuts]]
+type = "notification"
+
+[[control_center.shortcuts]]
+type = "power_profile"
+
+[[control_center.shortcuts]]
+type = "caffeine"
+
+[location]
+address = "Arzignano, Italy"
+
+[shell]
+polkit_agent = true
+umbriel_overview_close_on_launch_enabled = true
+
+    [shell.launcher]
+    categories = false
+    category_icons_only = true
+    layout = "simple"
+    show_session_button = false
+    show_settings_button = false
+
+    [shell.greeter_sync]
+    auto_sync = true
+
+    [shell.screenshot]
+    confirm_region = true
+    save_to_file = false
