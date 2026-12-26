@@ -599,3 +599,6 @@ action = "overview-open"
 # [[layer_rule]]
 # match.namespace = "^noctalia-notification$"
 # block_capture = true
+
+[input.cursor]
+hardware_cursor = false
