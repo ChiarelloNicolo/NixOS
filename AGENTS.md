@@ -17,6 +17,7 @@
 
 ### Daily PC Configuration Guidelines
 - Keep hardware configuration separate from user-specific settings
+- Follow the dendritic pattern: every `.nix` file under `modules/` is a flake-parts module for one feature (see README.md)
 - Use `home-manager` for dotfiles and user packages
 - Pin dependencies via `flake.lock` for reproducibility
 - Document non-obvious configurations with inline comments

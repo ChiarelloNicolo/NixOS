@@ -5,10 +5,22 @@ Flake-based NixOS configuration with the Noctalia desktop
 
 ## Layout
 
-- `hosts/vm/`: QEMU/KVM guest (boot, hardware)
-- `hosts/laptop/`: MSI GF63 Thin 11UC ([install guide](hosts/laptop/README.md))
-- `modules/`: shared system modules
-- `home/`: Home Manager configuration and Umbriel config
+The repository follows the [dendritic pattern](https://github.com/mightyiam/dendritic):
+every `.nix` file under `modules/` is a [flake-parts](https://flake.parts) module,
+imported automatically by [import-tree](https://github.com/denful/import-tree).
+A file holds one feature, with both its NixOS and Home Manager parts.
+
+- `modules/flake/`: flake-parts setup, host definitions, owner details
+- `modules/base/`: features of every host (`nixos.base`, `homeManager.base`)
+- `modules/desktop/`: the desktop (`nixos.desktop`, `homeManager.desktop`)
+- `modules/system/`: opt-in features (`disk`, `secure-boot`, `vm-guest`)
+- `modules/hosts/vm/`: QEMU/KVM guest (boot, hardware)
+- `modules/hosts/laptop/`: MSI GF63 Thin 11UC ([install guide](modules/hosts/laptop/README.md))
+
+To add a feature, create a file that defines `flake.modules.nixos.<name>` and/or
+`flake.modules.homeManager.<name>`; no import list needs changing when `<name>` is
+`base` or `desktop`. Files and directories starting with `_` are not auto-imported.
+Run `git add` on new files, or the flake will not see them.
 
 ## Install in a VM
 
@@ -29,7 +41,7 @@ git clone https://github.com/ChiarelloNicolo/NixOS /tmp/cfg && cd /tmp/cfg
 nix flake update
 nix run github:nix-community/disko/latest -- --mode destroy,format,mount --flake .#vm
 nixos-generate-config --no-filesystems --root /mnt --show-hardware-config \
-  > hosts/vm/hardware-configuration.nix
+  > modules/hosts/vm/_hardware-configuration.nix
 git add .
 nixos-install --flake .#vm
 cp -r /tmp/cfg/. /mnt/etc/nixos/
