@@ -18,7 +18,6 @@
         btop
         fastfetch
         bat
-        htop
         claude-code
         fd
         duf
