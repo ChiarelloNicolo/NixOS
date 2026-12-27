@@ -1,0 +1,84 @@
+# Laptop (MSI GF63 Thin 11UC)
+
+**Installing erases the whole internal disk, including CachyOS.** Back up first:
+`/home`, SSH keys, browser profile, keyring, `~/.config` you still need.
+
+## 1. Before you start
+
+- Note the GPU addresses: `lspci -D | grep -E 'VGA|3D'`. `00:02.0` and `01:00.0`
+  are assumed in `graphics.nix`.
+- In the firmware: UEFI boot, Secure Boot **disabled** for now, TPM enabled.
+
+## 2. Install (NixOS live ISO)
+
+```bash
+sudo -i
+loadkeys it
+export NIX_CONFIG="experimental-features = nix-command flakes"
+nix-shell -p git
+git clone https://github.com/ChiarelloNicolo/NixOS /tmp/cfg && cd /tmp/cfg
+
+lsblk   # the internal disk must be /dev/nvme0n1
+nix flake update
+nix run github:nix-community/disko/latest -- --mode destroy,format,mount --flake .#laptop
+nixos-generate-config --no-filesystems --root /mnt --show-hardware-config \
+  > hosts/laptop/hardware-configuration.nix
+git add .
+nixos-install --flake .#laptop
+mkdir -p /mnt/home/nick && cp -r /tmp/cfg /mnt/home/nick/nixos
+nixos-enter --root /mnt -c 'chown -R nick:users /home/nick'
+reboot
+```
+
+Use the same passphrase for swap and root. Log in as `nick` / `changeme` and run
+`passwd` immediately.
+
+## 3. Secure Boot
+
+```bash
+sudo sbctl create-keys
+# set secureBoot.enable = true in hosts/laptop/default.nix
+sudo nixos-rebuild switch --flake ~/nixos#laptop
+sudo sbctl verify
+```
+
+Files named `*bzImage.efi` may show as unsigned; that is expected.
+
+Reboot into the firmware (`systemctl reboot --firmware-setup`) and put Secure
+Boot in **Setup Mode** (reset or delete the platform key; do not clear all keys).
+Boot NixOS, then:
+
+```bash
+sudo sbctl enroll-keys --microsoft   # keep --microsoft: the GPU firmware needs it
+```
+
+Reboot, enable Secure Boot in the firmware if needed, and check `bootctl status`.
+If the firmware has an "Image Execution Policy", set it to deny unsigned images.
+Set a firmware administrator password.
+
+## 4. TPM unlock
+
+Only after Secure Boot is active, because the key is bound to its state (PCR 7).
+
+```bash
+for part in root swap; do
+  dev=/dev/disk/by-partlabel/disk-main-$part
+  sudo systemd-cryptenroll --recovery-key "$dev"   # write it down
+  sudo systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=7 "$dev"
+done
+```
+
+The passphrase keeps working. After a firmware update or a Secure Boot change the
+TPM may refuse; enter the passphrase and enroll again with `--wipe-slot=tpm2`.
+
+## 5. Checks
+
+```bash
+# NVIDIA off when idle: "suspended" (wait a few seconds first)
+cat /sys/bus/pci/devices/0000:01:00.0/power/runtime_status
+nvidia-offload glxinfo -B          # nix shell nixpkgs#mesa-demos
+upower -i /org/freedesktop/UPower/devices/battery_BAT1 | grep charge   # enabled, 75% / 80%
+cat /sys/class/power_supply/BAT1/charge_control_end_threshold   # 80
+powerprofilesctl get
+systemctl hibernate                # test with something open
+```

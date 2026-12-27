@@ -1,9 +1,14 @@
 # GPT: unencrypted ESP + LUKS2 swap + LUKS2 ext4 root.
-# WARNING: installing with this file wipes the target device.
+# WARNING: installing with this layout wipes the target device.
+{ inputs, lib, ... }:
+
 {
+  imports = [ inputs.disko.nixosModules.disko ];
+
   disko.devices.disk.main = {
     type = "disk";
-    device = "/dev/vda";
+    # Override per host.
+    device = lib.mkDefault "/dev/vda";
     content = {
       type = "gpt";
       partitions = {

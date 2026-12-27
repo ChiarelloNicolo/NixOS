@@ -1,10 +1,7 @@
 # QEMU/KVM virtual machine (UEFI firmware, VirtIO disk).
-{ inputs, ... }:
-
 {
   imports = [
-    inputs.disko.nixosModules.disko
-    ./disko.nix
+    ../../modules/disko.nix
     ./hardware-configuration.nix
     ../../modules/common.nix
     ../../modules/desktop.nix

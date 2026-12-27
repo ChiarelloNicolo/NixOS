@@ -5,7 +5,8 @@ Flake-based NixOS configuration with the Noctalia desktop
 
 ## Layout
 
-- `hosts/vm/`: QEMU/KVM guest (disk layout, boot, hardware)
+- `hosts/vm/`: QEMU/KVM guest (boot, hardware)
+- `hosts/laptop/`: MSI GF63 Thin 11UC ([install guide](hosts/laptop/README.md))
 - `modules/`: shared system modules
 - `home/`: Home Manager configuration and Umbriel config
 
@@ -26,7 +27,7 @@ nix-shell -p git
 git clone https://github.com/ChiarelloNicolo/NixOS /tmp/cfg && cd /tmp/cfg
 
 nix flake update
-nix run github:nix-community/disko/latest -- --mode destroy,format,mount hosts/vm/disko.nix
+nix run github:nix-community/disko/latest -- --mode destroy,format,mount --flake .#vm
 nixos-generate-config --no-filesystems --root /mnt --show-hardware-config \
   > hosts/vm/hardware-configuration.nix
 git add .
