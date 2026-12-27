@@ -52,8 +52,7 @@ in
   machine unbootable or wipe it. Explain the effect and ask before changing them.
 - The repository is public: no secrets, keys or password hashes.
 - Comments explain why, not what. Most files start with a one-line summary.
-- Don't reformat existing files: many are deliberately not `nixfmt`-formatted. Match the
-  file you are in, and use `nixfmt` style for new ones.
+- Format `.nix` files with `nixfmt` after editing them.
 - Update `README.md` when the layout, install steps or key bindings change.
 
 ## Looking up options and packages

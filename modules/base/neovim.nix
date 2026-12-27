@@ -73,7 +73,8 @@
           yaml
         ]
       );
-      withDependencies = plugin: [ plugin ] ++ lib.concatMap withDependencies (plugin.dependencies or [ ]);
+      withDependencies =
+        plugin: [ plugin ] ++ lib.concatMap withDependencies (plugin.dependencies or [ ]);
       parsers = pkgs.symlinkJoin {
         name = "lazyvim-treesitter-parsers";
         paths = lib.unique (lib.concatMap withDependencies treesitter.dependencies);

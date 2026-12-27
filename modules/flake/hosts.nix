@@ -1,5 +1,10 @@
 # Every `configurations.nixos.<host>` becomes `nixosConfigurations.<host>`.
-{ config, inputs, lib, ... }:
+{
+  config,
+  inputs,
+  lib,
+  ...
+}:
 
 {
   options.configurations.nixos = lib.mkOption {

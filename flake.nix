@@ -28,6 +28,5 @@
 
   # Every .nix file under modules/ is a flake-parts module and is imported
   # automatically. Paths containing "/_" are skipped.
-  outputs =
-    inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
+  outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
 }

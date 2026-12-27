@@ -10,7 +10,12 @@
     };
 
   flake.modules.homeManager.desktop =
-    { config, lib, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       toml = pkgs.formats.toml { };
     in

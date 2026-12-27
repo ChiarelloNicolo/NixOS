@@ -1,7 +1,10 @@
 {
   flake.modules.homeManager.desktop = {
     programs.noctalia.settings = {
-      brightness = { enable_ddcutil = true; minimum_brightness = 0.2; };
+      brightness = {
+        enable_ddcutil = true;
+        minimum_brightness = 0.2;
+      };
       control_center = {
         calendar.show_events_card = false;
         shortcuts = [
@@ -25,7 +28,10 @@
           show_settings_button = false;
         };
         greeter_sync.auto_sync = true;
-        screenshot = { confirm_region = true; save_to_file = false; };
+        screenshot = {
+          confirm_region = true;
+          save_to_file = false;
+        };
       };
     };
   };

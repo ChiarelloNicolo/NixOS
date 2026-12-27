@@ -7,7 +7,12 @@ in
   flake.modules.nixos.base.users.users.${owner.username} = {
     isNormalUser = true;
     description = owner.name;
-    extraGroups = [ "networkmanager" "wheel" "video" "audio" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+      "video"
+      "audio"
+    ];
     # Change with `passwd` after the first login.
     initialPassword = "changeme";
   };

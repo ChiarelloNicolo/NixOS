@@ -3,7 +3,10 @@
   flake.modules.homeManager.desktop.umbriel.settings = {
     include = {
       files = [ ];
-      optional.files = [ "noctalia-shaders.toml" "noctalia.toml" ];
+      optional.files = [
+        "noctalia-shaders.toml"
+        "noctalia.toml"
+      ];
     };
     general = {
       xwayland = true;
@@ -32,26 +35,47 @@
     };
     input = {
       keyboard.numlock_toggle = true;
-      touchpad = { tap = true; natural_scroll = true; };
+      touchpad = {
+        tap = true;
+        natural_scroll = true;
+      };
       focus.follows_mouse = "sloppy";
-      cursor = { theme = "capitaine-cursors"; size = 24; hardware_cursor = false; };
+      cursor = {
+        theme = "capitaine-cursors";
+        size = 24;
+        hardware_cursor = false;
+      };
     };
     workspaces.back_and_forth = true;
     layout = {
       mode = "scrolling";
       gap = 16;
-      extent_presets = [ 0.33333 0.5 0.66667 ];
+      extent_presets = [
+        0.33333
+        0.5
+        0.66667
+      ];
       scrolling = {
         default_extent_fraction = 0.5;
         center_underfull_strip = false;
         center_focused = "never";
       };
     };
-    hot_corners.top_left = { enabled = true; delay_ms = 500; action = "overview-open"; };
+    hot_corners.top_left = {
+      enabled = true;
+      delay_ms = 500;
+      action = "overview-open";
+    };
     animation = {
       workspaces.curve = "spring:1,1000";
-      windows_in = { duration_ms = 200; curve = "0.25,0.46,0.45,0.94"; };
-      windows_out = { duration_ms = 200; curve = "0.33,1.0,0.68,1.0"; };
+      windows_in = {
+        duration_ms = 200;
+        curve = "0.25,0.46,0.45,0.94";
+      };
+      windows_out = {
+        duration_ms = 200;
+        curve = "0.33,1.0,0.68,1.0";
+      };
       windows_move.curve = "spring:1,800";
       windows_resize.curve = "spring:1,1000";
       overview.curve = "spring:1,900";

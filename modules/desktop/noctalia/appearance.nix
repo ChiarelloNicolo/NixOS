@@ -12,8 +12,15 @@
         lockscreen_widgets = {
           enabled = false;
           schema_version = 2;
-          widget_order = [ "lockscreen-login-box@eDP-1" "lockscreen-login-box@HDMI-A-1" ];
-          grid = { cell_size = 16; major_interval = 4; visible = true; };
+          widget_order = [
+            "lockscreen-login-box@eDP-1"
+            "lockscreen-login-box@HDMI-A-1"
+          ];
+          grid = {
+            cell_size = 16;
+            major_interval = 4;
+            visible = true;
+          };
           widget = {
             "lockscreen-login-box@HDMI-A-1" = {
               box_height = 196.0;
@@ -80,7 +87,15 @@
           mode = "dark";
           wallpaper_scheme = "vibrant";
           templates = {
-            builtin_ids = [ "btop" "gtk3" "gtk4" "kitty" "luciole" "qt" "umbriel" ];
+            builtin_ids = [
+              "btop"
+              "gtk3"
+              "gtk4"
+              "kitty"
+              "luciole"
+              "qt"
+              "umbriel"
+            ];
             community_ids = [ "lazyvim" ];
           };
         };
