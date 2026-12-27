@@ -18,12 +18,6 @@ in
 
     services.openssh.enable = true;
 
-    boot.loader.systemd-boot.enable = true;
-    boot.loader.efi.canTouchEfiVariables = true;
-
-    # Compressed RAM swap, used before the disk swap declared in disk.nix.
-    zramSwap.enable = true;
-
     system.stateVersion = "26.11";
   };
 }

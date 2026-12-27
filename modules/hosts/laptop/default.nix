@@ -20,16 +20,10 @@ in
 
     disko.devices.disk.main.device = "/dev/nvme0n1";
 
-    boot.loader.systemd-boot.enable = true;
-    boot.loader.systemd-boot.configurationLimit = 10;
-    boot.loader.efi.canTouchEfiVariables = true;
-
     # TPM2 unlock. Until a TPM key is enrolled, the passphrase is asked.
     security.tpm2.enable = true;
     boot.initrd.luks.devices.cryptroot.crypttabExtraOpts = [ "tpm2-device=auto" ];
     boot.initrd.luks.devices.cryptswap.crypttabExtraOpts = [ "tpm2-device=auto" ];
-
-    zramSwap.enable = true;
 
     # Firmware and microcode. `fwupdmgr update` for firmware updates.
     hardware.enableRedistributableFirmware = true;
