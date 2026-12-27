@@ -14,8 +14,8 @@ in
       nixos.disk
       nixos.limine
       nixos.secure-boot-tools
-      # Uncomment once Limine boots, see README.md.
-      # nixos.limine-secure-boot
+      # The keys must also be enrolled in the firmware, see README.md.
+      nixos.limine-secure-boot
       nixos.vm-guest
     ];
 

@@ -55,12 +55,10 @@ Log in as `nick` with password `changeme`, then run `passwd`.
 
 ### Secure Boot in the VM
 
-The VM uses Limine. With the firmware in Setup Mode (`bootctl status` shows
-`disabled (setup)`), uncomment `nixos.limine-secure-boot` in
-`modules/hosts/vm/default.nix`, then:
+The VM uses Limine, signed with keys created by the first switch or installation.
+With the firmware in Setup Mode (`bootctl status` shows `disabled (setup)`), enroll them:
 
 ```bash
-sudo nixos-rebuild switch --flake ~/NixOS#vm   # creates the keys and signs Limine
 sudo sbctl verify                              # /boot/efi/limine/BOOTX64.EFI must be signed
 sudo sbctl enroll-keys --microsoft             # only if it is
 ```
