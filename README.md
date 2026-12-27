@@ -46,7 +46,8 @@ nixos-generate-config --no-filesystems --root /mnt --show-hardware-config \
   > modules/hosts/vm/_hardware-configuration.nix
 git add .
 nixos-install --flake .#vm
-cp -r /tmp/cfg/. /mnt/etc/nixos/
+mkdir -p /mnt/home/nick && cp -r /tmp/cfg /mnt/home/nick/NixOS
+nixos-enter --root /mnt -c 'chown -R nick:users /home/nick'
 reboot
 ```
 
@@ -55,10 +56,11 @@ Log in as `nick` with password `changeme`, then run `passwd`.
 ## Update
 
 ```bash
-sudo nixos-rebuild switch --flake /etc/nixos#vm
+sudo nixos-rebuild switch --flake ~/NixOS#vm   # or #laptop
 ```
 
 ## Keys
 
 `Super` launcher, `Super+Return` terminal, `Super+B` browser, `Super+E` files,
-`Super+Q` close, `Print` region screenshot, `Super+Escape` quit session.
+`Super+Q` close, `Ctrl+Shift+1` region screenshot, `Ctrl+Alt+Delete` quit session,
+`Super+Shift+Escape` all key bindings.

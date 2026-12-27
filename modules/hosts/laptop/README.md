@@ -25,7 +25,7 @@ nixos-generate-config --no-filesystems --root /mnt --show-hardware-config \
   > modules/hosts/laptop/_hardware-configuration.nix
 git add .
 nixos-install --flake .#laptop
-mkdir -p /mnt/home/nick && cp -r /tmp/cfg /mnt/home/nick/nixos
+mkdir -p /mnt/home/nick && cp -r /tmp/cfg /mnt/home/nick/NixOS
 nixos-enter --root /mnt -c 'chown -R nick:users /home/nick'
 reboot
 ```
@@ -38,7 +38,7 @@ Use the same passphrase for swap and root. Log in as `nick` / `changeme` and run
 ```bash
 sudo sbctl create-keys
 # uncomment nixos.secure-boot in modules/hosts/laptop/default.nix
-sudo nixos-rebuild switch --flake ~/nixos#laptop
+sudo nixos-rebuild switch --flake ~/NixOS#laptop
 sudo sbctl verify
 ```
 
