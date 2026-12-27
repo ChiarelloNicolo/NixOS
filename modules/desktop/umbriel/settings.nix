@@ -43,7 +43,6 @@
       cursor = {
         theme = "capitaine-cursors";
         size = 24;
-        hardware_cursor = false;
       };
     };
     workspaces.back_and_forth = true;

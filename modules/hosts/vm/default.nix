@@ -2,6 +2,7 @@
 { config, ... }:
 
 let
+  inherit (config) owner;
   inherit (config.flake.modules) nixos;
 in
 {
@@ -17,6 +18,9 @@ in
     networking.hostName = "vm";
 
     services.openssh.enable = true;
+
+    # Workaround for cursor problems on the virtual GPU.
+    home-manager.users.${owner.username}.umbriel.settings.input.cursor.hardware_cursor = false;
 
     system.stateVersion = "26.11";
   };
