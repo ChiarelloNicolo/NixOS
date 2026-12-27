@@ -16,7 +16,7 @@ in
       # nixos.secure-boot
     ];
 
-    networking.hostName = "laptop";
+    networking.hostName = "nick-laptop";
 
     disko.devices.disk.main.device = "/dev/nvme0n1";
 
