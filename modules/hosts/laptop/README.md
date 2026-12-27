@@ -1,7 +1,17 @@
 # Laptop (MSI GF63 Thin 11UC)
 
 **Installing erases the whole internal disk, including CachyOS.** Back up first:
-`/home`, SSH keys, browser profile, keyring, `~/.config` you still need.
+
+- `~/.ssh`, `~/.gnupg`, `~/.local/share/keyrings`
+- `~/.config/mozilla` (Firefox profile), `~/.config/Code`, `~/.config/kdeconnect`
+  (phone pairing), `~/.config/luciole/settings.toml`
+- `~/.claude`, `~/.claude.json`, `~/.zsh_history`
+- `~/Documents`, `~/Pictures` and any other personal files
+- Optional: virtual machines (`/var/lib/libvirt/images`, and their definitions with
+  `virsh -c qemu:///system dumpxml <name>`)
+
+After installing, restore only these and not the whole `~/.config`: Home Manager
+does not overwrite files it finds in the place of its own.
 
 ## 1. Before you start
 
@@ -19,7 +29,6 @@ nix-shell -p git
 git clone https://github.com/ChiarelloNicolo/NixOS /tmp/cfg && cd /tmp/cfg
 
 lsblk   # the internal disk must be /dev/nvme0n1
-nix flake update
 nix run github:nix-community/disko/latest -- --mode destroy,format,mount --flake .#laptop
 nixos-generate-config --no-filesystems --root /mnt --show-hardware-config \
   > modules/hosts/laptop/_hardware-configuration.nix
@@ -29,6 +38,9 @@ mkdir -p /mnt/home/nick && cp -r /tmp/cfg /mnt/home/nick/NixOS
 nixos-enter --root /mnt -c 'chown -R nick:users /home/nick'
 reboot
 ```
+
+The packages are those of `flake.lock`, already tested; update after installing.
+The host is `laptop` in the flake, its hostname is `nick-laptop`.
 
 Use the same passphrase for swap and root. Log in as `nick` / `changeme` and run
 `passwd` immediately.
@@ -81,4 +93,11 @@ upower -i /org/freedesktop/UPower/devices/battery_BAT1 | grep charge   # enabled
 cat /sys/class/power_supply/BAT1/charge_control_end_threshold   # 80
 powerprofilesctl get
 systemctl hibernate                # test with something open
+```
+
+The virtual machine network is not started by default. Once, run:
+
+```bash
+virsh -c qemu:///system net-autostart default
+virsh -c qemu:///system net-start default
 ```
