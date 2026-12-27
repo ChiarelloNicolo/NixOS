@@ -7,7 +7,6 @@
         wget
         nixfmt
         nil
-        uv
       ];
     };
 
