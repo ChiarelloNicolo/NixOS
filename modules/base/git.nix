@@ -13,7 +13,10 @@ in
   flake.modules.homeManager.base = {
     programs.git = {
       enable = true;
-      settings.user = { inherit (owner) name email; };
+      settings = {
+        user = { inherit (owner) name email; };
+        init.defaultBranch = "main";
+      };
     };
 
     programs.lazygit = {
