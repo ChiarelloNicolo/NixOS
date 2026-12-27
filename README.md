@@ -13,7 +13,7 @@ A file holds one feature, with both its NixOS and Home Manager parts.
 - `modules/flake/`: flake-parts setup, host definitions, owner details, formatter
 - `modules/base/`: features of every host (`nixos.base`, `homeManager.base`)
 - `modules/desktop/`: the desktop (`nixos.desktop`, `homeManager.desktop`)
-- `modules/system/`: opt-in features (`disk`, `secure-boot`, `vm-guest`)
+- `modules/system/`: opt-in features (`disk`, `secure-boot`, `virtualisation`, `vm-guest`)
 - `modules/hosts/vm/`: QEMU/KVM guest (boot, hardware)
 - `modules/hosts/laptop/`: MSI GF63 Thin 11UC ([install guide](modules/hosts/laptop/README.md))
 

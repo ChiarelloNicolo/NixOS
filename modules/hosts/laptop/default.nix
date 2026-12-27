@@ -11,6 +11,7 @@ in
       nixos.base
       nixos.desktop
       nixos.disk
+      nixos.virtualisation
       nixos.secure-boot-tools
       # Uncomment after creating the keys, see README.md.
       # nixos.secure-boot
