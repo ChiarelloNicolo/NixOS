@@ -39,12 +39,6 @@ in
     # SSD health. TRIM (fstrim) is on by default.
     services.smartd.enable = true;
 
-    # A laptop joins untrusted networks: SSH with keys only.
-    services.openssh.settings = {
-      PasswordAuthentication = false;
-      KbdInteractiveAuthentication = false;
-    };
-
     system.stateVersion = "26.11";
   };
 }
