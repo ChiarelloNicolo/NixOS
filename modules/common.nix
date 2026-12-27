@@ -4,7 +4,6 @@
 {
   imports = [
     inputs.home-manager.nixosModules.home-manager
-    inputs.vscode-server.nixosModules.default
   ];
 
   nixpkgs.config.allowUnfree = true;
@@ -56,7 +55,6 @@
   programs.nix-ld.enable = true;
 
   services.openssh.enable = true;
-  services.vscode-server.enable = true;
 
   nix.settings = {
     experimental-features = [ "nix-command" "flakes" ];
