@@ -22,6 +22,8 @@ To add a feature, create a file that defines `flake.modules.nixos.<name>` and/or
 `base` or `desktop`. Files and directories starting with `_` are not auto-imported.
 Run `git add` on new files, or the flake will not see them.
 
+Claude Code is set up in `CLAUDE.md`, `.mcp.json` (NixOS options and packages) and `.claude/`.
+
 ## Install in a VM
 
 virt-manager: UEFI firmware without Secure Boot, VirtIO disk (60 GB or more, 16 GB go to swap), VirtIO video

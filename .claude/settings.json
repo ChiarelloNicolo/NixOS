@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "enabledMcpjsonServers": ["nixos"],
+  "permissions": {
+    "allow": [
+      "mcp__nixos__*",
+      "Bash(nix flake check *)",
+      "Bash(nix flake metadata *)",
+      "Bash(nix flake show *)",
+      "Bash(nix eval *)",
+      "Bash(nix build --no-link *)",
+      "Bash(nix build --dry-run *)",
+      "Bash(nix log *)",
+      "Bash(nix store diff-closures *)",
+      "Bash(nix-instantiate --parse *)",
+      "Bash(nixfmt --check *)",
+      "Bash(git add -N *)",
+      "Bash(.claude/skills/verify/scripts/verify.sh *)"
+    ],
+    "ask": [
+      "Bash(nix flake update *)",
+      "Bash(nix flake lock *)",
+      "Bash(git push *)"
+    ],
+    "deny": [
+      "Bash(sudo *)",
+      "Bash(nixos-rebuild switch *)",
+      "Bash(nixos-rebuild boot *)",
+      "Bash(nixos-rebuild test *)",
+      "Bash(nixos-install *)",
+      "Bash(nix run github:nix-community/disko*)",
+      "Bash(nix-collect-garbage *)",
+      "Bash(nix store gc *)",
+      "Edit(/flake.lock)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/check-nix-file.sh",
+            "args": [],
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

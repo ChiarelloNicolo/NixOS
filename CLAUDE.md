@@ -1,0 +1,81 @@
+# NixOS configuration
+
+Personal flake for two hosts, both `x86_64-linux` on `nixos-unstable`:
+
+- `vm`: QEMU/KVM guest used to bootstrap the setup.
+- `laptop`: MSI GF63, the real target. Not installed yet: its
+  `_hardware-configuration.nix` is a placeholder until installation.
+
+System stability comes first: make small changes, verify each one, and leave
+activation to the user.
+
+## Architecture (dendritic pattern)
+
+Every `.nix` file under `modules/` is a **flake-parts module**, not a NixOS module.
+`import-tree` imports them all, except paths containing `/_`. One file holds one
+feature, with its NixOS and Home Manager parts together:
+
+```nix
+{ config, ... }: # flake-parts arguments
+let
+  inherit (config) owner;
+in
+{
+  flake.modules.nixos.desktop = { pkgs, ... }: { /* NixOS options */ };
+  flake.modules.homeManager.desktop = { pkgs, ... }: { /* Home Manager options */ };
+}
+```
+
+- Definitions of the same name in different files are merged. `base` reaches every
+  host, `desktop` the hosts that import `nixos.desktop`; new files using these names
+  need no import. Home Manager parts follow their NixOS counterpart automatically.
+- Any other name (`disk`, `secure-boot`, `vm-guest`) is opt-in: add `nixos.<name>` to
+  the `imports` in `modules/hosts/<host>/default.nix`.
+- Host-only settings go in `modules/hosts/<host>/`, under
+  `configurations.nixos.<host>.module`. A host can be split over several files.
+- The outer `config` is flake-parts', the inner one is NixOS' or Home Manager's. Don't
+  shadow the outer one if you still need it: bind what you use in a `let`, as above.
+- There is no `specialArgs`. Flake inputs come from the outer `inputs` argument, user
+  details from `config.owner` (`modules/flake/owner.nix`); don't hardcode `nick`.
+- Import third-party modules in the feature that uses them (see `modules/system/disk.nix`).
+
+## Rules
+
+- `git add -N <file>` new files, or the flake doesn't see them.
+- Never change `system.stateVersion` or `home.stateVersion`, not even to match the
+  current release.
+- `flake.lock` is updated weekly by a CI pull request. Don't run `nix flake update`
+  or edit the lock unless asked.
+- Take packages from nixpkgs. Add a flake input only if nixpkgs has no usable package or
+  module, prefer a release tag to a development branch, and make it follow `nixpkgs`.
+- `modules/system/disk.nix`, `secure-boot.nix` and the LUKS/TPM settings can make a
+  machine unbootable or wipe it. Explain the effect and ask before changing them.
+- The repository is public: no secrets, keys or password hashes.
+- Comments explain why, not what. Most files start with a one-line summary.
+- Don't reformat existing files: many are deliberately not `nixfmt`-formatted. Match the
+  file you are in, and use `nixfmt` style for new ones.
+- Update `README.md` when the layout, install steps or key bindings change.
+
+## Looking up options and packages
+
+Don't write option or package names from memory. Use the `nixos` MCP server to find
+them (`source`: `nixos`, `home-manager`, `nixvim`; channel `unstable`). It can be newer
+than `flake.lock`, so the locked flake has the final word:
+
+```bash
+nix eval --raw .#nixosConfigurations.vm.options.services.openssh.enable.description
+nix eval --json .#nixosConfigurations.vm.config.home-manager.users.nick.programs.kitty.settings
+```
+
+## Verifying
+
+Use the `verify` skill after every change to a `.nix` file or `flake.lock`. It evaluates
+all hosts, builds one, and shows what changes against the running system.
+
+Activation needs root and is the user's job. When a change is verified, give them the
+commands to run from the repository root:
+
+```bash
+sudo nixos-rebuild dry-activate --flake .#<host>   # preview the services affected
+sudo nixos-rebuild switch --flake .#<host>
+```
