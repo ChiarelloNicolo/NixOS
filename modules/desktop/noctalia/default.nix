@@ -20,9 +20,6 @@ in
       hardware.i2c.enable = true;
       users.users.${owner.username}.extraGroups = [ "i2c" ];
 
-      # Needed by the Noctalia GTK theme template.
-      programs.dconf.enable = true;
-
       environment.systemPackages = with pkgs; [
         adw-gtk3
         ddcutil

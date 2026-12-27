@@ -4,8 +4,6 @@
     { config, pkgs, ... }:
     {
       services.thermald.enable = true;
-      services.power-profiles-daemon.enable = true;
-      services.upower.enable = true;
 
       # MSI embedded controller, which gives UPower the charge thresholds. This build
       # supports more firmware versions than the in-kernel one.

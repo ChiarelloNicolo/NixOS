@@ -5,7 +5,6 @@
     { pkgs, ... }:
     {
       hardware.graphics = {
-        enable = true;
         enable32Bit = true;
         extraPackages = with pkgs; [
           intel-media-driver
@@ -20,8 +19,6 @@
 
       hardware.nvidia = {
         open = true;
-        modesetting.enable = true;
-        nvidiaSettings = true;
 
         powerManagement = {
           enable = true; # keep video memory across suspend and hibernation

@@ -16,10 +16,8 @@ in
     programs.zsh = {
       enable = true;
       autocd = true;
-      enableCompletion = true;
       autosuggestion.enable = true;
       syntaxHighlighting.enable = true;
-      history.size = 10000;
       historySubstringSearch.enable = true;
     };
 
@@ -27,19 +25,16 @@ in
 
     programs.zoxide = {
       enable = true;
-      enableZshIntegration = true;
     };
 
     programs.eza = {
       enable = true;
       colors = "auto";
-      enableZshIntegration = true;
       git = true;
     };
 
     programs.fzf = {
       enable = true;
-      enableZshIntegration = true;
     };
   };
 }

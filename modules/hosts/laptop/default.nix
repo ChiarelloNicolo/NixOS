@@ -34,14 +34,10 @@ in
     # Firmware and microcode. `fwupdmgr update` for firmware updates.
     hardware.enableRedistributableFirmware = true;
     hardware.cpu.intel.updateMicrocode = true;
-    hardware.wirelessRegulatoryDatabase = true;
     services.fwupd.enable = true;
 
-    # SSD health and TRIM.
+    # SSD health. TRIM (fstrim) is on by default.
     services.smartd.enable = true;
-    services.fstrim.enable = true;
-
-    hardware.bluetooth.powerOnBoot = true;
 
     # A laptop joins untrusted networks: SSH with keys only.
     services.openssh.settings = {

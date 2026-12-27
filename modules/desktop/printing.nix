@@ -18,7 +18,6 @@ in
         cups-pdf.enable = true;
       };
       programs.system-config-printer.enable = true;
-      services.system-config-printer.enable = true;
 
       # Discovery of network printers and scanners (mDNS).
       services.avahi = {

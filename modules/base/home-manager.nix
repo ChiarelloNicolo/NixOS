@@ -27,6 +27,5 @@ in
       homeDirectory = "/home/${owner.username}";
       stateVersion = "26.11";
     };
-    programs.home-manager.enable = true;
   };
 }
