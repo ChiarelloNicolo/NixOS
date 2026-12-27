@@ -37,14 +37,32 @@ jobs:
 
       - name: Validate flake
         run: nix flake check --no-build
-
+      
       - name: Build NixOS system
+        shell: bash
         run: |
-          nix build \
-            --no-link \
-            --print-out-paths \
-            .#nixosConfigurations.vm.config.system.build.toplevel
+          set -Eeuo pipefail
 
+          for attempt in 1 2 3; do
+            echo "Build attempt ${attempt}/3"
+
+            if nix build \
+              --no-link \
+              .#nixosConfigurations.vm.config.system.build.toplevel; then
+              echo "Build successful!"
+              exit 0
+            fi
+
+            if [[ "$attempt" -lt 3 ]]; then
+              delay=$((attempt * 30))
+              echo "::warning::Build failed. Retrying in ${delay} seconds..."
+              sleep "$delay"
+            fi
+          done
+
+          echo "::error::Build failed after 3 attempts."
+          exit 1
+ 
       - name: Create or update pull request
         uses: peter-evans/create-pull-request@v8
         with:
