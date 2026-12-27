@@ -10,9 +10,6 @@
       programs.noctalia.settings = {
         lockscreen.blur_intensity = 0.48;
         theme = {
-          community_palette = "Nord Aurora";
-          mode = "dark";
-          wallpaper_scheme = "vibrant";
           templates = {
             builtin_ids = [
               "btop"
