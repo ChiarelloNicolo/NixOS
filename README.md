@@ -10,7 +10,7 @@ every `.nix` file under `modules/` is a [flake-parts](https://flake.parts) modul
 imported automatically by [import-tree](https://github.com/denful/import-tree).
 A file holds one feature, with both its NixOS and Home Manager parts.
 
-- `modules/flake/`: flake-parts setup, host definitions, owner details
+- `modules/flake/`: flake-parts setup, host definitions, owner details, formatter
 - `modules/base/`: features of every host (`nixos.base`, `homeManager.base`)
 - `modules/desktop/`: the desktop (`nixos.desktop`, `homeManager.desktop`)
 - `modules/system/`: opt-in features (`disk`, `secure-boot`, `vm-guest`)
