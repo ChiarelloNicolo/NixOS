@@ -19,6 +19,25 @@ in
       autosuggestion.enable = true;
       syntaxHighlighting.enable = true;
       historySubstringSearch.enable = true;
+      # eza adds ls, ll, la, lt and lla.
+      shellAliases = {
+        l = "eza --classify=auto";
+        ll = "eza -la --classify=auto";
+        cat = "bat";
+        cd = "z";
+        vi = "nvim";
+        vim = "nvim";
+        grep = "grep --color=auto";
+        # Ask before overwriting or deleting.
+        cp = "cp -i";
+        mv = "mv -i";
+        rm = "rm -i";
+        make = "make -j$(nproc)";
+        ninja = "ninja -j$(nproc)";
+        n = "ninja";
+        # Errors of the current boot.
+        jctl = "journalctl -p 3 -xb";
+      };
     };
 
     programs.starship.enable = true;
@@ -36,5 +55,11 @@ in
     programs.fzf = {
       enable = true;
     };
+  };
+
+  flake.modules.homeManager.desktop.programs.zsh.shellAliases = {
+    open = "xdg-open";
+    c = "wl-copy";
+    p = "wl-paste";
   };
 }
