@@ -2,7 +2,7 @@
 
 {
   imports = [
-    inputs.nixvim.homeModules.nixvim
+    ./nvim.nix
     ./noctalia
     ./umbriel
   ];
@@ -44,11 +44,6 @@
       name = "Nicolò Chiarello";
       email = "chiarello.nicolo1@gmail.com";
     };
-  };
-
-  programs.nixvim = {
-    enable = true;
-    plugins.lazy.enable = true;
   };
 
   programs.kitty = {
