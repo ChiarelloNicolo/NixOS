@@ -13,7 +13,7 @@ A file holds one feature, with both its NixOS and Home Manager parts.
 - `modules/flake/`: flake-parts setup, host definitions, owner details, formatter
 - `modules/base/`: features of every host (`nixos.base`, `homeManager.base`)
 - `modules/desktop/`: the desktop (`nixos.desktop`, `homeManager.desktop`)
-- `modules/system/`: opt-in features (`disk`, `secure-boot`, `virtualisation`, `vm-guest`)
+- `modules/system/`: opt-in features (`disk`, `limine`, `secure-boot`, `virtualisation`, `vm-guest`)
 - `modules/hosts/vm/`: QEMU/KVM guest (boot, hardware)
 - `modules/hosts/laptop/`: MSI GF63 Thin 11UC ([install guide](modules/hosts/laptop/README.md))
 
@@ -26,7 +26,7 @@ Claude Code is set up in `CLAUDE.md`, `.mcp.json` (NixOS options and packages) a
 
 ## Install in a VM
 
-virt-manager: UEFI firmware without Secure Boot, VirtIO disk (60 GB or more, 16 GB go to swap), VirtIO video
+virt-manager: UEFI firmware (`OVMF_CODE.secboot` without enrolled keys, to try Secure Boot), VirtIO disk (60 GB or more, 16 GB go to swap), VirtIO video
 with 3D acceleration, SPICE display with OpenGL and "Listen type: None".
 
 disko asks for a passphrase for swap and one for root: use the same one.
@@ -52,6 +52,21 @@ reboot
 ```
 
 Log in as `nick` with password `changeme`, then run `passwd`.
+
+### Secure Boot in the VM
+
+The VM uses Limine. With the firmware in Setup Mode (`bootctl status` shows
+`disabled (setup)`), uncomment `nixos.limine-secure-boot` in
+`modules/hosts/vm/default.nix`, then:
+
+```bash
+sudo nixos-rebuild switch --flake ~/NixOS#vm   # creates the keys and signs Limine
+sudo sbctl verify                              # /boot/efi/limine/BOOTX64.EFI must be signed
+sudo sbctl enroll-keys --microsoft             # only if it is
+```
+
+Reboot and check `bootctl status`. From then on systemd-boot, if still on the boot
+partition, no longer starts.
 
 ## Update
 

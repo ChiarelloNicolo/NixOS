@@ -29,7 +29,7 @@ in
 - Definitions of the same name in different files are merged. `base` reaches every
   host, `desktop` the hosts that import `nixos.desktop`; new files using these names
   need no import. Home Manager parts follow their NixOS counterpart automatically.
-- Any other name (`disk`, `secure-boot`, `virtualisation`, `vm-guest`) is opt-in: add `nixos.<name>` to
+- Any other name (`disk`, `limine`, `secure-boot`, `virtualisation`, `vm-guest`) is opt-in: add `nixos.<name>` to
   the `imports` in `modules/hosts/<host>/default.nix`.
 - Host-only settings go in `modules/hosts/<host>/`, under
   `configurations.nixos.<host>.module`. A host can be split over several files.
