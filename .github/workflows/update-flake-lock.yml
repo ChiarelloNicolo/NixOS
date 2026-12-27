@@ -1,0 +1,66 @@
+
+name: Update Nix Flake
+
+on:
+  schedule:
+    # Every Sunday at 04:00 UTC
+    - cron: "0 4 * * 0"
+
+  # Allow manual execution
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-flake-lock
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Update and build NixOS
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - name: Install Nix
+        uses: DeterminateSystems/determinate-nix-action@v3
+
+      - name: Update flake inputs
+        run: nix flake update
+
+      - name: Validate flake
+        run: nix flake check --no-build
+
+      - name: Build NixOS system
+        run: |
+          nix build \
+            --no-link \
+            --print-out-paths \
+            .#nixosConfigurations.vm.config.system.build.toplevel
+
+      - name: Create or update pull request
+        uses: peter-evans/create-pull-request@v8
+        with:
+          add-paths: flake.lock
+          branch: automation/update-flake-lock
+          base: main
+          delete-branch: true
+          commit-message: "chore(nix): update flake.lock"
+          title: "chore(nix): update flake inputs"
+          body: |
+            Automated update of all Nix flake inputs.
+
+            The updated configuration successfully passed:
+
+            - `nix flake check --no-build`
+            - `nix build .#nixosConfigurations.vm.config.system.build.toplevel`
+
+            Generated automatically by GitHub Actions.
+
