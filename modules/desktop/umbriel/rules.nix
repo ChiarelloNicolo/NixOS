@@ -32,30 +32,6 @@
           anchor = "bottom_right";
         };
       }
-      {
-        match.app_id = "^steam$";
-        default_floating = true;
-      }
-      {
-        match = {
-          app_id = "^steam$";
-          title = "^[Ss]team$";
-        };
-        default_floating = false;
-      }
-      {
-        match = {
-          app_id = "^steam$";
-          title = "^notificationtoasts_\\d+_desktop$";
-        };
-        default_position = {
-          x = 10;
-          y = 10;
-          anchor = "bottom_right";
-        };
-        default_focused = false;
-        default_pinned = true;
-      }
     ];
     layer_rule = [
       {
