@@ -14,8 +14,6 @@
     {
       home.packages = with pkgs; [
         btop
-        fastfetch
-        bat
         claude-code
         fd
         duf
