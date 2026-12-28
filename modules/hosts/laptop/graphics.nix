@@ -25,6 +25,9 @@
           finegrained = true; # runtime D3: power the GPU off when unused
         };
 
+        # nvidia-powerd: raises the GPU power limit (35 to 40 W) when the CPU leaves room.
+        dynamicBoost.enable = true;
+
         prime = {
           offload = {
             enable = true;
