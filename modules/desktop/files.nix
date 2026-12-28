@@ -5,5 +5,8 @@
     {
       environment.systemPackages = [ pkgs.luciole ];
       services.gvfs.enable = true;
+
+      # Otherwise xdg-open may pick another app that accepts folders, like VS Code.
+      xdg.mime.defaultApplications."inode/directory" = "dev.noctalia.luciole.desktop";
     };
 }
