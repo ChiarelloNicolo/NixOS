@@ -8,10 +8,18 @@
 - `~/.claude`, `~/.claude.json`, `~/.zsh_history`
 - `~/Documents`, `~/Pictures` and any other personal files
 - Optional: virtual machines (`/var/lib/libvirt/images`, and their definitions with
-  `virsh -c qemu:///system dumpxml <name>`)
+  `virsh -c qemu:///system dumpxml <name>`). Add `/var/lib/libvirt/qemu/nvram` to keep
+  their Secure Boot keys
+
+Use a `tar` archive or a Linux filesystem: exFAT and FAT lose the file permissions,
+which SSH keys need. Note down the Wi-Fi passwords. Bluetooth devices have to be paired
+again, and the printer may have to be added again.
 
 After installing, restore only these and not the whole `~/.config`: Home Manager
 does not overwrite files it finds in the place of its own.
+
+Claude Code ties its history and memory to the path of the repository. To keep them, move
+it from `~/NixOS` to the old path, `~/Repos/NixOS`, and use that path in the commands below.
 
 ## 1. Before you start
 
@@ -43,7 +51,14 @@ The packages are those of `flake.lock`, already tested; update after installing.
 The host is `laptop` in the flake, its hostname is `nick-laptop`.
 
 Use the same passphrase for swap and root. Log in as `nick` / `changeme` and run
-`passwd` immediately.
+`passwd` immediately. Choose the same login password as on CachyOS, or the restored
+keyring is not unlocked at login.
+
+The repository was cloned over HTTPS. To push with the SSH key, restore `~/.ssh` and run:
+
+```bash
+git -C ~/NixOS remote set-url origin git@github.com:ChiarelloNicolo/NixOS.git
+```
 
 ## 3. Secure Boot
 
@@ -90,6 +105,7 @@ TPM may refuse; enter the passphrase and enroll again with `--wipe-slot=tpm2`.
 # NVIDIA off when idle: "suspended" (wait a few seconds first)
 cat /sys/bus/pci/devices/0000:01:00.0/power/runtime_status
 nvidia-offload glxinfo -B          # nix shell nixpkgs#mesa-demos
+systemctl status nvidia-powerd     # running; errors about "DC" are expected
 upower -i /org/freedesktop/UPower/devices/battery_BAT1 | grep charge   # enabled, 75% / 80%
 cat /sys/class/power_supply/BAT1/charge_control_end_threshold   # 80
 powerprofilesctl get
