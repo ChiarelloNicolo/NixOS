@@ -2,9 +2,8 @@
 
 Personal flake for two hosts, both `x86_64-linux` on `nixos-unstable`:
 
-- `vm`: QEMU/KVM guest used to bootstrap the setup.
-- `laptop`: MSI GF63, the real target. Not installed yet: its
-  `_hardware-configuration.nix` is a placeholder until installation.
+- `laptop`: MSI GF63, the machine in daily use, where this repository is edited.
+- `vm`: QEMU/KVM guest to test risky changes, such as boot and disk settings.
 
 System stability comes first: make small changes, verify each one, and leave
 activation to the user.
@@ -62,14 +61,14 @@ them (`source`: `nixos`, `home-manager`, `nixvim`; channel `unstable`). It can b
 than `flake.lock`, so the locked flake has the final word:
 
 ```bash
-nix eval --raw .#nixosConfigurations.vm.options.services.openssh.enable.description
-nix eval --json .#nixosConfigurations.vm.config.home-manager.users.nick.programs.kitty.settings
+nix eval --raw .#nixosConfigurations.laptop.options.services.openssh.enable.description
+nix eval --json .#nixosConfigurations.laptop.config.home-manager.users.nick.programs.kitty.settings
 ```
 
 ## Verifying
 
 Use the `verify` skill after every change to a `.nix` file or `flake.lock`. It evaluates
-all hosts, builds one, and shows what changes against the running system.
+all hosts, builds `laptop`, and shows what changes against the running system.
 
 Activation needs root and is the user's job. When a change is verified, give them the
 commands to run from the repository root:

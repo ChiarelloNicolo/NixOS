@@ -15,8 +15,8 @@ A file holds one feature, with both its NixOS and Home Manager parts.
   Secure Boot (`nixos.base`, `homeManager.base`)
 - `modules/desktop/`: the desktop (`nixos.desktop`, `homeManager.desktop`)
 - `modules/system/`: opt-in features (`disk`, `virtualisation`, `vm-guest`)
-- `modules/hosts/vm/`: QEMU/KVM guest (boot, hardware)
-- `modules/hosts/laptop/`: MSI GF63 Thin 11UC ([install guide](modules/hosts/laptop/README.md))
+- `modules/hosts/vm/`: QEMU/KVM guest, to test changes
+- `modules/hosts/laptop/`: MSI GF63 Thin 11UC ([installation and hardware guide](modules/hosts/laptop/README.md))
 
 To add a feature, create a file that defines `flake.modules.nixos.<name>` and/or
 `flake.modules.homeManager.<name>`; no import list needs changing when `<name>` is
@@ -27,8 +27,9 @@ Claude Code is set up in `CLAUDE.md`, `.mcp.json` (NixOS options and packages) a
 
 ## Install in a VM
 
-virt-manager: UEFI firmware (`OVMF_CODE.secboot` without enrolled keys, to try Secure Boot), VirtIO disk (60 GB or more, 16 GB go to swap), VirtIO video
-with 3D acceleration, SPICE display with OpenGL and "Listen type: None".
+virt-manager: UEFI firmware (`OVMF_CODE.secboot` without enrolled keys, to try Secure
+Boot), VirtIO disk (60 GB or more, 16 GB go to swap), VirtIO video with 3D acceleration,
+SPICE display with OpenGL and "Listen type: None".
 
 disko asks for a passphrase for swap and one for root: use the same one.
 
@@ -41,13 +42,12 @@ export NIX_CONFIG="experimental-features = nix-command flakes"
 nix-shell -p git
 git clone https://github.com/ChiarelloNicolo/NixOS /tmp/cfg && cd /tmp/cfg
 
-nix flake update
 nix run github:nix-community/disko/latest -- --mode destroy,format,mount --flake .#vm
 nixos-generate-config --no-filesystems --root /mnt --show-hardware-config \
   > modules/hosts/vm/_hardware-configuration.nix
 git add .
 nixos-install --flake .#vm
-mkdir -p /mnt/home/nick && cp -r /tmp/cfg /mnt/home/nick/NixOS
+mkdir -p /mnt/home/nick/Repos && cp -r /tmp/cfg /mnt/home/nick/Repos/NixOS
 nixos-enter --root /mnt -c 'chown -R nick:users /home/nick'
 reboot
 ```
@@ -76,7 +76,7 @@ This needs a link to the flake, made once. The host is the one named like the ma
 
 ```bash
 sudo mkdir -p /etc/nixos
-sudo ln -s ~/NixOS/flake.nix /etc/nixos/flake.nix   # ~/Repos/NixOS on the laptop
+sudo ln -s ~/Repos/NixOS/flake.nix /etc/nixos/flake.nix
 ```
 
 ## Keys
