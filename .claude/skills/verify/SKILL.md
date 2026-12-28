@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Verify this NixOS flake after a change - evaluate all hosts, build one, and compare it with the running system. Use after editing any .nix file or flake.lock, and before saying a change is done or committing it.
+description: Verify this NixOS flake after a change - evaluate all hosts, build the laptop, and compare it with the running system. Use after editing any .nix file or flake.lock, and before saying a change is done or committing it.
 argument-hint: "[host]"
 ---
 
@@ -10,12 +10,12 @@ From the repository root, run:
 .claude/skills/verify/scripts/verify.sh [host]
 ```
 
-Without `host` it builds the machine it runs on. All hosts are evaluated in any case.
+Without `host` it builds `laptop`. All hosts are evaluated in any case.
 Nothing is activated. A build that downloads a lot can take longer than the Bash
 timeout: run it in the background then.
 
-- **Changes only for the other host**: evaluation is normally enough. Building `laptop`
-  from the VM downloads over 1 GB, so ask first.
+- **Changes only for `vm`**: evaluation is normally enough. Building it can download a
+  lot, so ask first.
 - **Evaluation error**: read the last lines first, then add `--show-trace` to
   `nix flake check --no-build`. For an unknown option, look it up with the `nixos` MCP
   server; for a missing file, check that git tracks it.

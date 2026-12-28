@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Evaluate every host, build one (default: this machine) and compare it with the
-# running system. Changes nothing on the system.
+# Evaluate every host, build one (default: laptop) and compare it with the running
+# system. Changes nothing on the system.
 set -euo pipefail
 cd "$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 
 current=$(</proc/sys/kernel/hostname)
-host=${1:-$current}
+host=${1:-laptop}
 
 untracked=$(git ls-files --others --exclude-standard -- '*.nix')
 if [[ -n $untracked ]]; then
