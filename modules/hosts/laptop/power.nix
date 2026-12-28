@@ -34,7 +34,9 @@
       # Only acts when the situation changes, so a manual choice is kept until then.
       systemd.services.power-profile-auto = {
         description = "Select the power profile from the power source";
-        wantedBy = [ "multi-user.target" ];
+        # Not multi-user.target: power-profiles-daemon starts after it, which would be
+        # an ordering cycle.
+        wantedBy = [ "graphical.target" ];
         wants = [ "power-profiles-daemon.service" ];
         after = [ "power-profiles-daemon.service" ];
         unitConfig.StartLimitIntervalSec = 0;
