@@ -33,6 +33,14 @@ in
     # for over 6 seconds.
     boot.blacklistedKernelModules = [ "psmouse" ];
 
+    # Match the desktop: by default the greeter sorts outputs by name, which puts
+    # HDMI-A-1 left of eDP-1, and scales the panel to 1.5. Outputs not listed here
+    # go to the right with automatic scaling.
+    services.displayManager.noctalia-greeter.settings.output = {
+      layout = "eDP-1:0,0";
+      scales = "eDP-1:1";
+    };
+
     # SSD health. TRIM (fstrim) is on by default.
     services.smartd.enable = true;
 
