@@ -47,14 +47,15 @@ Use the same passphrase for swap and root. Log in as `nick` / `changeme` and run
 
 ## 3. Secure Boot
 
+The boot loader is Limine. The installation created the keys and signed it. Check, because the installer
+does not stop if signing fails:
+
 ```bash
-sudo sbctl create-keys
-# uncomment nixos.secure-boot in modules/hosts/laptop/default.nix
-sudo nixos-rebuild switch --flake ~/NixOS#laptop
-sudo sbctl verify
+sudo sbctl verify   # /boot/efi/limine/BOOTX64.EFI must be signed
 ```
 
-Files named `*bzImage.efi` may show as unsigned; that is expected.
+If it is not, do not continue: run `sudo nixos-rebuild switch --flake ~/NixOS#laptop`
+and check again. Kernels are not signed: Limine checks them by hash.
 
 Reboot into the firmware (`systemctl reboot --firmware-setup`) and put Secure
 Boot in **Setup Mode** (reset or delete the platform key; do not clear all keys).

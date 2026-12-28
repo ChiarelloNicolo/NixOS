@@ -12,10 +12,6 @@ in
       nixos.base
       nixos.desktop
       nixos.disk
-      nixos.limine
-      nixos.secure-boot-tools
-      # The keys must also be enrolled in the firmware, see README.md.
-      nixos.limine-secure-boot
       nixos.vm-guest
     ];
 

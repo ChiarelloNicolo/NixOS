@@ -29,7 +29,7 @@ in
 - Definitions of the same name in different files are merged. `base` reaches every
   host, `desktop` the hosts that import `nixos.desktop`; new files using these names
   need no import. Home Manager parts follow their NixOS counterpart automatically.
-- Any other name (`disk`, `limine`, `secure-boot`, `virtualisation`, `vm-guest`) is opt-in: add `nixos.<name>` to
+- Any other name (`disk`, `virtualisation`, `vm-guest`) is opt-in: add `nixos.<name>` to
   the `imports` in `modules/hosts/<host>/default.nix`.
 - Host-only settings go in `modules/hosts/<host>/`, under
   `configurations.nixos.<host>.module`. A host can be split over several files.
@@ -48,7 +48,7 @@ in
   or edit the lock unless asked.
 - Take packages from nixpkgs. Add a flake input only if nixpkgs has no usable package or
   module, prefer a release tag to a development branch, and make it follow `nixpkgs`.
-- `modules/system/disk.nix`, `secure-boot.nix` and the LUKS/TPM settings can make a
+- `modules/system/disk.nix`, `modules/base/boot.nix` and the LUKS/TPM settings can make a
   machine unbootable or wipe it. Explain the effect and ask before changing them.
 - The repository is public: no secrets, keys or password hashes.
 - Comments explain why, not what. Most files start with a one-line summary.

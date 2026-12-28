@@ -11,9 +11,10 @@ imported automatically by [import-tree](https://github.com/denful/import-tree).
 A file holds one feature, with both its NixOS and Home Manager parts.
 
 - `modules/flake/`: flake-parts setup, host definitions, owner details, formatter
-- `modules/base/`: features of every host (`nixos.base`, `homeManager.base`)
+- `modules/base/`: features of every host, including the Limine boot loader with
+  Secure Boot (`nixos.base`, `homeManager.base`)
 - `modules/desktop/`: the desktop (`nixos.desktop`, `homeManager.desktop`)
-- `modules/system/`: opt-in features (`disk`, `limine`, `secure-boot`, `virtualisation`, `vm-guest`)
+- `modules/system/`: opt-in features (`disk`, `virtualisation`, `vm-guest`)
 - `modules/hosts/vm/`: QEMU/KVM guest (boot, hardware)
 - `modules/hosts/laptop/`: MSI GF63 Thin 11UC ([install guide](modules/hosts/laptop/README.md))
 
@@ -55,16 +56,15 @@ Log in as `nick` with password `changeme`, then run `passwd`.
 
 ### Secure Boot in the VM
 
-The VM uses Limine, signed with keys created by the first switch or installation.
-With the firmware in Setup Mode (`bootctl status` shows `disabled (setup)`), enroll them:
+The boot loader is Limine, signed with keys created during installation. With the
+firmware in Setup Mode (`bootctl status` shows `disabled (setup)`), enroll them:
 
 ```bash
-sudo sbctl verify                              # /boot/efi/limine/BOOTX64.EFI must be signed
-sudo sbctl enroll-keys --microsoft             # only if it is
+sudo sbctl verify                    # /boot/efi/limine/BOOTX64.EFI must be signed
+sudo sbctl enroll-keys --microsoft   # only if it is
 ```
 
-Reboot and check `bootctl status`. From then on systemd-boot, if still on the boot
-partition, no longer starts.
+Reboot and check `bootctl status`.
 
 ## Update
 
