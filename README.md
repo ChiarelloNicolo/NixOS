@@ -72,7 +72,8 @@ Reboot and check `bootctl status`.
 sudo nixos-rebuild switch
 ```
 
-This needs a link to the flake, made once. The host is the one named like the machine.
+Run it from any directory, or use the `rebuild` alias. The host is the one named like the
+machine. This needs a link to the flake, made once:
 
 ```bash
 sudo mkdir -p /etc/nixos

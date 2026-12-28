@@ -43,6 +43,8 @@ in
           rm = "rm -i";
           # Errors of the current boot.
           jctl = "journalctl -p 3 -xb";
+          # No --flake: it would look in the current directory instead of /etc/nixos.
+          rebuild = "sudo nixos-rebuild switch";
         };
       };
 
