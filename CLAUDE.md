@@ -51,6 +51,8 @@ in
   machine unbootable or wipe it. Explain the effect and ask before changing them.
 - The repository is public: no secrets, keys or password hashes.
 - Comments explain why, not what. Most files start with a one-line summary.
+- Python isn't installed. Edit files with the edit tools or `sed`; if a script really needs
+  Python, use `nix shell nixpkgs#python3 -c python3 <script>`.
 - Run `nix fmt` after editing `.nix` files.
 - Update `README.md` when the layout, install steps or key bindings change.
 
