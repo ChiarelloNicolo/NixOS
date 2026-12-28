@@ -28,6 +28,11 @@ in
     hardware.cpu.intel.updateMicrocode = true;
     services.fwupd.enable = true;
 
+    # The touchpad is on I2C, but the kernel also probes a PS/2 mouse port that doesn't
+    # answer. The NVIDIA driver, which the boot waits for, seems to be held up by it
+    # for over 6 seconds.
+    boot.blacklistedKernelModules = [ "psmouse" ];
+
     # SSD health. TRIM (fstrim) is on by default.
     services.smartd.enable = true;
 
