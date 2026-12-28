@@ -55,6 +55,12 @@ in
     programs.fzf = {
       enable = true;
     };
+
+    # Loads a project's dev shell on entering its directory (`use flake` in .envrc).
+    programs.direnv = {
+      enable = true;
+      nix-direnv.enable = true;
+    };
   };
 
   flake.modules.homeManager.desktop.programs.zsh.shellAliases = {
