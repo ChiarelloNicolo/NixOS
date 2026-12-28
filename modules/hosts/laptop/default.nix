@@ -14,7 +14,7 @@ in
       nixos.virtualisation
     ];
 
-    networking.hostName = "nick-laptop";
+    networking.hostName = "laptop";
 
     disko.devices.disk.main.device = "/dev/nvme0n1";
 

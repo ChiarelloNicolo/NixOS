@@ -5,8 +5,6 @@ set -euo pipefail
 cd "$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 
 current=$(</proc/sys/kernel/hostname)
-# The laptop is called `laptop` in the flake.
-if [[ $current == nick-laptop ]]; then current=laptop; fi
 host=${1:-$current}
 
 untracked=$(git ls-files --others --exclude-standard -- '*.nix')

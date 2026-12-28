@@ -69,8 +69,14 @@ Reboot and check `bootctl status`.
 ## Update
 
 ```bash
-sudo nixos-rebuild switch --flake ~/NixOS#vm              # virtual machine
-sudo nixos-rebuild switch --flake ~/Repos/NixOS#laptop    # laptop
+sudo nixos-rebuild switch
+```
+
+This needs a link to the flake, made once. The host is the one named like the machine.
+
+```bash
+sudo mkdir -p /etc/nixos
+sudo ln -s ~/NixOS/flake.nix /etc/nixos/flake.nix   # ~/Repos/NixOS on the laptop
 ```
 
 ## Keys

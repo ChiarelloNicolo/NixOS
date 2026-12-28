@@ -3,7 +3,7 @@
 Personal flake for two hosts, both `x86_64-linux` on `nixos-unstable`:
 
 - `vm`: QEMU/KVM guest used to bootstrap the setup.
-- `laptop`: MSI GF63 (hostname `nick-laptop`), the real target. Not installed yet: its
+- `laptop`: MSI GF63, the real target. Not installed yet: its
   `_hardware-configuration.nix` is a placeholder until installation.
 
 System stability comes first: make small changes, verify each one, and leave

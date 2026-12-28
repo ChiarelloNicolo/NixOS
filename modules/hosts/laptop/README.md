@@ -1,7 +1,7 @@
 # Laptop installation guide (MSI GF63 Thin 11UC)
 
 From CachyOS to NixOS, in order. **Step 4 erases the whole internal disk, including
-CachyOS.** The host is `laptop` in the flake, its hostname is `nick-laptop`.
+CachyOS.** The host is called `laptop`, both in the flake and as hostname.
 
 1. [Back up](#1-back-up)
 2. [Prepare](#2-prepare)
@@ -9,7 +9,7 @@ CachyOS.** The host is `laptop` in the flake, its hostname is `nick-laptop`.
 4. [Install](#4-install)
 5. [First boot](#5-first-boot)
 6. [Restore the backup](#6-restore-the-backup)
-7. [Save the hardware configuration](#7-save-the-hardware-configuration)
+7. [Set up the repository](#7-set-up-the-repository)
 8. [Secure Boot](#8-secure-boot)
 9. [TPM unlock](#9-tpm-unlock)
 10. [Checks](#10-checks)
@@ -151,10 +151,10 @@ those of CachyOS, and its machine type (`pc-q35-11.2`) is newer than the QEMU of
 configuration (11.1). Create a new virtual machine from the existing disk in virt-manager,
 with the saved XML as a reference.
 
-## 7. Save the hardware configuration
+## 7. Set up the repository
 
-The file in the repository is a placeholder. The repository was cloned over HTTPS: switch
-it to SSH, then commit the generated file and push it.
+The hardware configuration on GitHub is a placeholder. The repository was cloned over
+HTTPS: switch it to SSH, then commit the generated file and push it.
 
 ```bash
 cd ~/Repos/NixOS
@@ -163,6 +163,16 @@ git add modules/hosts/laptop/_hardware-configuration.nix
 git commit -m "Add the hardware configuration of the laptop"
 git push
 ```
+
+Link the flake to the place where `nixos-rebuild` looks for it:
+
+```bash
+sudo mkdir -p /etc/nixos
+sudo ln -s ~/Repos/NixOS/flake.nix /etc/nixos/flake.nix
+```
+
+From now on `sudo nixos-rebuild switch` is enough, without `--flake`: it picks the host
+named like the machine.
 
 ## 8. Secure Boot
 
@@ -173,9 +183,8 @@ the installer does not stop if signing fails:
 sudo sbctl verify   # /boot/efi/limine/BOOTX64.EFI must be signed
 ```
 
-**If it is not signed, do not continue**: run
-`sudo nixos-rebuild switch --flake ~/Repos/NixOS#laptop` and check again. Kernels are not
-signed: Limine checks them by hash.
+**If it is not signed, do not continue**: run `sudo nixos-rebuild switch` and check again.
+Kernels are not signed: Limine checks them by hash.
 
 Reboot into the firmware (`systemctl reboot --firmware-setup`) and put Secure Boot in
 **Setup Mode** (reset or delete the platform key; do not clear all keys). Boot NixOS, then:
