@@ -3,6 +3,11 @@
 From CachyOS to NixOS, in order. **Step 4 erases the whole internal disk, including
 CachyOS.** The host is called `laptop`, both in the flake and as hostname.
 
+The backup goes to a Windows PC over the network, and the installation is run from that PC
+over SSH, to copy and paste the commands. Both computers must be on the same network; guest
+and public networks often block connections between devices. `LAPTOP-IP` is the address of
+the laptop, which can change after a reboot.
+
 1. [Back up](#1-back-up)
 2. [Prepare](#2-prepare)
 3. [Start the live ISO](#3-start-the-live-iso)
@@ -16,11 +21,11 @@ CachyOS.** The host is called `laptop`, both in the flake and as hostname.
 
 ## 1. Back up
 
-Close Firefox, VS Code and Claude Code first. Set `backup` to a folder on another disk:
+**On CachyOS**, close Firefox, VS Code and Claude Code, then create the archive (about
+300 MB):
 
 ```bash
-backup=/run/media/nick/BACKUP
-tar -czpf "$backup/home.tar.gz" -C ~ \
+tar -czpf ~/home.tar.gz -C ~ \
   --exclude=Pictures/Wallpapers/noctalia-wallpaper.png \
   .ssh .gnupg .local/share/keyrings \
   .config/mozilla .config/Code .config/kdeconnect .config/luciole/settings.toml \
@@ -29,51 +34,94 @@ tar -czpf "$backup/home.tar.gz" -C ~ \
 ```
 
 - A "socket ignored" message is harmless.
-- Use an archive, as above: files copied to an exFAT or FAT disk lose their permissions,
-  which SSH keys need.
 - The excluded wallpaper is installed by Home Manager.
 - Add any other personal files, such as `Downloads`. The settings of Rider, no longer
   installed, are in `.var/app/com.jetbrains.Rider`.
+- Don't copy the files one by one instead: Windows disks lose their permissions, which SSH
+  keys need.
 
-Check the backup by extracting it and opening a few files:
-
-```bash
-mkdir /tmp/check && tar -xzpf "$backup/home.tar.gz" -C /tmp/check
-```
-
-**Optional, to keep the virtual machines:** shut them down, then save disks, Secure Boot
-keys and definitions. The disk needs a filesystem that accepts large files (not FAT).
+Turn on SSH for the copy:
 
 ```bash
-sudo tar -cSf "$backup/vms.tar" -C /var/lib/libvirt images qemu/nvram
-virsh -c qemu:///system dumpxml nixos-unstable > "$backup/nixos-unstable.xml"
+sha256sum ~/home.tar.gz
+sudo ufw allow 22/tcp
+sudo systemctl start sshd
+ip -4 addr show wlan0   # LAPTOP-IP
 ```
+
+**On Windows**, in PowerShell:
+
+```powershell
+scp nick@LAPTOP-IP:home.tar.gz .
+Get-FileHash home.tar.gz     # must match sha256sum (upper or lower case)
+tar -tzf home.tar.gz         # must list the files
+```
+
+- [ ] Extract it to a temporary folder and open a few files, then delete that folder.
+
+**Back on CachyOS**, turn SSH off:
+
+```bash
+sudo systemctl stop sshd
+sudo ufw delete allow 22/tcp
+```
+
+The archive contains SSH keys, browser logins and the keyring: don't leave it unprotected on
+a shared PC. After step 4 the PC has the only copy. For a second one in the cloud, encrypt
+it first with `gpg -c ~/home.tar.gz`.
 
 Not in the backup:
 
 - [ ] Note down the Wi-Fi passwords.
 - Bluetooth devices have to be paired again; the Epson ET-2870 may have to be added again.
 - VS Code extensions (Python, Remote SSH) have to be installed again.
+- The NixOS virtual machine (about 27 GB) is lost. It can be recreated from this repository.
 
 ## 2. Prepare
 
 - [ ] Commit and push everything in this repository: the installation clones it from GitHub.
 - [ ] Don't merge a `flake.lock` update now. The laptop configuration was built with the
       current one; update after installing.
-- [ ] Write the NixOS ISO to a USB stick.
-- [ ] Open this guide on a second device.
+- [ ] Write the NixOS ISO to the USB stick.
+- [ ] Open this guide on the Windows PC.
 - [ ] In the firmware: UEFI boot, Secure Boot **disabled** for now, TPM enabled.
 
 ## 3. Start the live ISO
 
-Boot from the USB stick, connect to the network (cable, or `nmtui` for Wi-Fi) and open a
-terminal:
+**On the laptop**, boot from the USB stick, connect to the network (cable, or `nmtui` for
+Wi-Fi) and open a terminal. The SSH server is already running and only needs a password:
+
+```bash
+sudo loadkeys it   # only needed on a text console
+passwd             # temporary password of the live user "nixos"
+ip -4 addr         # LAPTOP-IP
+```
+
+**On Windows**, connect and start `tmux`, so that a lost connection doesn't stop the
+installation:
+
+```powershell
+ssh nixos@LAPTOP-IP
+```
+
+```bash
+nix-shell -p tmux --run tmux
+```
+
+If the connection is lost, connect again and run `nix-shell -p tmux --run "tmux attach"`.
+
+All the commands from here to the reboot are run in this session:
 
 ```bash
 sudo -i
-loadkeys it
+```
+
+```bash
 export NIX_CONFIG="experimental-features = nix-command flakes"
 nix-shell -p git
+```
+
+```bash
 git clone https://github.com/ChiarelloNicolo/NixOS /tmp/cfg && cd /tmp/cfg
 ```
 
@@ -88,24 +136,46 @@ If they differ, correct `default.nix` (disk) or `graphics.nix` (GPU) before cont
 
 ## 4. Install
 
+- [ ] `home.tar.gz` is on the PC and has been checked.
+
 **The first command wipes the disk.** It asks for a passphrase for swap and one for root:
-use the same one.
+use the same one. It is chosen on the PC's keyboard but typed on the laptop's Italian one at
+every boot: if the layouts differ, use only characters that are easy to find on both.
 
 ```bash
 nix run github:nix-community/disko/latest -- --mode destroy,format,mount --flake .#laptop
+```
+
+```bash
 nixos-generate-config --no-filesystems --root /mnt --show-hardware-config \
   > modules/hosts/laptop/_hardware-configuration.nix
 git add .
 nixos-install --flake .#laptop
 ```
 
-The system takes about 14 GiB. Then copy the repository to its final place and reboot:
+The system takes about 14 GiB. Then copy the repository to its final place:
 
 ```bash
 mkdir -p /mnt/home/nick/Repos && cp -r /tmp/cfg /mnt/home/nick/Repos/NixOS
+```
+
+Copy the backup now, because the installed laptop has no SSH server. In a **second
+PowerShell window**, from the folder of the archive:
+
+```powershell
+scp home.tar.gz nixos@LAPTOP-IP:/tmp/
+```
+
+Back in the SSH session:
+
+```bash
+cp /tmp/home.tar.gz /mnt/home/nick/
+sha256sum /mnt/home/nick/home.tar.gz   # same as in step 1
 nixos-enter --root /mnt -c 'chown -R nick:users /home/nick'
 reboot
 ```
+
+Remove the USB stick. From here on, work on the laptop.
 
 ## 5. First boot
 
@@ -123,33 +193,25 @@ at login. Then connect to the network.
 Before opening Firefox, VS Code or Claude Code:
 
 ```bash
-backup=/run/media/nick/BACKUP
-tar -xzpf "$backup/home.tar.gz" -C ~
+tar -xzpf ~/home.tar.gz -C ~
 ```
 
 Restore only this and not the whole old `~/.config`: Home Manager does not overwrite files
-it finds in the place of its own. Reboot, so that the keyring is read again.
+it finds in the place of its own. Reboot, so that the keyring is read again. This guide can
+now be opened in Firefox on the laptop.
 
 Claude Code finds its history and memory because the repository is in the same place as
 before, `~/Repos/NixOS`.
 
-**Virtual machines.** Their network is not started by default. Once, run:
+When everything is there, delete the archive on the laptop (`rm ~/home.tar.gz`) and, once
+there is another backup, on the PC.
+
+The network of the virtual machines is not started by default. Once, run:
 
 ```bash
 virsh -c qemu:///system net-autostart default
 virsh -c qemu:///system net-start default
 ```
-
-If you saved them:
-
-```bash
-sudo tar -xSf "$backup/vms.tar" -C /var/lib/libvirt
-```
-
-The saved definition does not work unchanged: the paths of the emulator and firmware are
-those of CachyOS, and its machine type (`pc-q35-11.2`) is newer than the QEMU of this
-configuration (11.1). Create a new virtual machine from the existing disk in virt-manager,
-with the saved XML as a reference.
 
 ## 7. Set up the repository
 
