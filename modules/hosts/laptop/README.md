@@ -1,33 +1,73 @@
-# Laptop (MSI GF63 Thin 11UC)
+# Laptop installation guide (MSI GF63 Thin 11UC)
 
-**Installing erases the whole internal disk, including CachyOS.** Back up first:
+From CachyOS to NixOS, in order. **Step 4 erases the whole internal disk, including
+CachyOS.** The host is `laptop` in the flake, its hostname is `nick-laptop`.
 
-- `~/.ssh`, `~/.gnupg`, `~/.local/share/keyrings`
-- `~/.config/mozilla` (Firefox profile), `~/.config/Code`, `~/.config/kdeconnect`
-  (phone pairing), `~/.config/luciole/settings.toml`
-- `~/.claude`, `~/.claude.json`, `~/.zsh_history`
-- `~/Documents`, `~/Pictures` and any other personal files
-- Optional: virtual machines (`/var/lib/libvirt/images`, and their definitions with
-  `virsh -c qemu:///system dumpxml <name>`). Add `/var/lib/libvirt/qemu/nvram` to keep
-  their Secure Boot keys
+1. [Back up](#1-back-up)
+2. [Prepare](#2-prepare)
+3. [Start the live ISO](#3-start-the-live-iso)
+4. [Install](#4-install)
+5. [First boot](#5-first-boot)
+6. [Restore the backup](#6-restore-the-backup)
+7. [Save the hardware configuration](#7-save-the-hardware-configuration)
+8. [Secure Boot](#8-secure-boot)
+9. [TPM unlock](#9-tpm-unlock)
+10. [Checks](#10-checks)
 
-Use a `tar` archive or a Linux filesystem: exFAT and FAT lose the file permissions,
-which SSH keys need. Note down the Wi-Fi passwords. Bluetooth devices have to be paired
-again, and the printer may have to be added again.
+## 1. Back up
 
-After installing, restore only these and not the whole `~/.config`: Home Manager
-does not overwrite files it finds in the place of its own.
+Close Firefox, VS Code and Claude Code first. Set `backup` to a folder on another disk:
 
-Claude Code ties its history and memory to the path of the repository. To keep them, move
-it from `~/NixOS` to the old path, `~/Repos/NixOS`, and use that path in the commands below.
+```bash
+backup=/run/media/nick/BACKUP
+tar -czpf "$backup/home.tar.gz" -C ~ \
+  --exclude=Pictures/Wallpapers/noctalia-wallpaper.png \
+  .ssh .gnupg .local/share/keyrings \
+  .config/mozilla .config/Code .config/kdeconnect .config/luciole/settings.toml \
+  .claude .claude.json .zsh_history \
+  Documents Pictures
+```
 
-## 1. Before you start
+- A "socket ignored" message is harmless.
+- Use an archive, as above: files copied to an exFAT or FAT disk lose their permissions,
+  which SSH keys need.
+- The excluded wallpaper is installed by Home Manager.
+- Add any other personal files, such as `Downloads`. The settings of Rider, no longer
+  installed, are in `.var/app/com.jetbrains.Rider`.
 
-- Note the GPU addresses: `lspci -D | grep -E 'VGA|3D'`. `00:02.0` and `01:00.0`
-  are assumed in `graphics.nix`.
-- In the firmware: UEFI boot, Secure Boot **disabled** for now, TPM enabled.
+Check the backup by extracting it and opening a few files:
 
-## 2. Install (NixOS live ISO)
+```bash
+mkdir /tmp/check && tar -xzpf "$backup/home.tar.gz" -C /tmp/check
+```
+
+**Optional, to keep the virtual machines:** shut them down, then save disks, Secure Boot
+keys and definitions. The disk needs a filesystem that accepts large files (not FAT).
+
+```bash
+sudo tar -cSf "$backup/vms.tar" -C /var/lib/libvirt images qemu/nvram
+virsh -c qemu:///system dumpxml nixos-unstable > "$backup/nixos-unstable.xml"
+```
+
+Not in the backup:
+
+- [ ] Note down the Wi-Fi passwords.
+- Bluetooth devices have to be paired again; the Epson ET-2870 may have to be added again.
+- VS Code extensions (Python, Remote SSH) have to be installed again.
+
+## 2. Prepare
+
+- [ ] Commit and push everything in this repository: the installation clones it from GitHub.
+- [ ] Don't merge a `flake.lock` update now. The laptop configuration was built with the
+      current one; update after installing.
+- [ ] Write the NixOS ISO to a USB stick.
+- [ ] Open this guide on a second device.
+- [ ] In the firmware: UEFI boot, Secure Boot **disabled** for now, TPM enabled.
+
+## 3. Start the live ISO
+
+Boot from the USB stick, connect to the network (cable, or `nmtui` for Wi-Fi) and open a
+terminal:
 
 ```bash
 sudo -i
@@ -35,56 +75,123 @@ loadkeys it
 export NIX_CONFIG="experimental-features = nix-command flakes"
 nix-shell -p git
 git clone https://github.com/ChiarelloNicolo/NixOS /tmp/cfg && cd /tmp/cfg
+```
 
-lsblk   # the internal disk must be /dev/nvme0n1
+Compare the hardware with the configuration:
+
+```bash
+lsblk                            # the internal disk must be /dev/nvme0n1
+lspci -D | grep -E 'VGA|3D'      # 0000:00:02.0 Intel, 0000:01:00.0 NVIDIA
+```
+
+If they differ, correct `default.nix` (disk) or `graphics.nix` (GPU) before continuing.
+
+## 4. Install
+
+**The first command wipes the disk.** It asks for a passphrase for swap and one for root:
+use the same one.
+
+```bash
 nix run github:nix-community/disko/latest -- --mode destroy,format,mount --flake .#laptop
 nixos-generate-config --no-filesystems --root /mnt --show-hardware-config \
   > modules/hosts/laptop/_hardware-configuration.nix
 git add .
 nixos-install --flake .#laptop
-mkdir -p /mnt/home/nick && cp -r /tmp/cfg /mnt/home/nick/NixOS
+```
+
+The system takes about 14 GiB. Then copy the repository to its final place and reboot:
+
+```bash
+mkdir -p /mnt/home/nick/Repos && cp -r /tmp/cfg /mnt/home/nick/Repos/NixOS
 nixos-enter --root /mnt -c 'chown -R nick:users /home/nick'
 reboot
 ```
 
-The packages are those of `flake.lock`, already tested; update after installing.
-The host is `laptop` in the flake, its hostname is `nick-laptop`.
+## 5. First boot
 
-Use the same passphrase for swap and root. Log in as `nick` / `changeme` and run
-`passwd` immediately. Choose the same login password as on CachyOS, or the restored
-keyring is not unlocked at login.
-
-The repository was cloned over HTTPS. To push with the SSH key, restore `~/.ssh` and run:
+Log in as `nick` with password `changeme`, open a terminal (`Super+Return`) and run:
 
 ```bash
-git -C ~/NixOS remote set-url origin git@github.com:ChiarelloNicolo/NixOS.git
+passwd
 ```
 
-## 3. Secure Boot
+Choose the **same login password as on CachyOS**, or the restored keyring is not unlocked
+at login. Then connect to the network.
 
-The boot loader is Limine. The installation created the keys and signed it. Check, because the installer
-does not stop if signing fails:
+## 6. Restore the backup
+
+Before opening Firefox, VS Code or Claude Code:
+
+```bash
+backup=/run/media/nick/BACKUP
+tar -xzpf "$backup/home.tar.gz" -C ~
+```
+
+Restore only this and not the whole old `~/.config`: Home Manager does not overwrite files
+it finds in the place of its own. Reboot, so that the keyring is read again.
+
+Claude Code finds its history and memory because the repository is in the same place as
+before, `~/Repos/NixOS`.
+
+**Virtual machines.** Their network is not started by default. Once, run:
+
+```bash
+virsh -c qemu:///system net-autostart default
+virsh -c qemu:///system net-start default
+```
+
+If you saved them:
+
+```bash
+sudo tar -xSf "$backup/vms.tar" -C /var/lib/libvirt
+```
+
+The saved definition does not work unchanged: the paths of the emulator and firmware are
+those of CachyOS, and its machine type (`pc-q35-11.2`) is newer than the QEMU of this
+configuration (11.1). Create a new virtual machine from the existing disk in virt-manager,
+with the saved XML as a reference.
+
+## 7. Save the hardware configuration
+
+The file in the repository is a placeholder. The repository was cloned over HTTPS: switch
+it to SSH, then commit the generated file and push it.
+
+```bash
+cd ~/Repos/NixOS
+git remote set-url origin git@github.com:ChiarelloNicolo/NixOS.git
+git add modules/hosts/laptop/_hardware-configuration.nix
+git commit -m "Add the hardware configuration of the laptop"
+git push
+```
+
+## 8. Secure Boot
+
+The boot loader is Limine. The installation created the keys and signed it. Check, because
+the installer does not stop if signing fails:
 
 ```bash
 sudo sbctl verify   # /boot/efi/limine/BOOTX64.EFI must be signed
 ```
 
-If it is not, do not continue: run `sudo nixos-rebuild switch --flake ~/NixOS#laptop`
-and check again. Kernels are not signed: Limine checks them by hash.
+**If it is not signed, do not continue**: run
+`sudo nixos-rebuild switch --flake ~/Repos/NixOS#laptop` and check again. Kernels are not
+signed: Limine checks them by hash.
 
-Reboot into the firmware (`systemctl reboot --firmware-setup`) and put Secure
-Boot in **Setup Mode** (reset or delete the platform key; do not clear all keys).
-Boot NixOS, then:
+Reboot into the firmware (`systemctl reboot --firmware-setup`) and put Secure Boot in
+**Setup Mode** (reset or delete the platform key; do not clear all keys). Boot NixOS, then:
 
 ```bash
 sudo sbctl enroll-keys --microsoft   # keep --microsoft: the GPU firmware needs it
 ```
 
-Reboot, enable Secure Boot in the firmware if needed, and check `bootctl status`.
-If the firmware has an "Image Execution Policy", set it to deny unsigned images.
-Set a firmware administrator password.
+Reboot, enable Secure Boot in the firmware if needed, and check `bootctl status`. If the
+firmware has an "Image Execution Policy", set it to deny unsigned images. Set a firmware
+administrator password.
 
-## 4. TPM unlock
+If the laptop doesn't start, disable Secure Boot in the firmware and check the signature
+again.
+
+## 9. TPM unlock
 
 Only after Secure Boot is active, because the key is bound to its state (PCR 7).
 
@@ -96,10 +203,10 @@ for part in root swap; do
 done
 ```
 
-The passphrase keeps working. After a firmware update or a Secure Boot change the
-TPM may refuse; enter the passphrase and enroll again with `--wipe-slot=tpm2`.
+The passphrase keeps working. After a firmware update or a Secure Boot change the TPM may
+refuse; enter the passphrase and enroll again with `--wipe-slot=tpm2`.
 
-## 5. Checks
+## 10. Checks
 
 ```bash
 # NVIDIA off when idle: "suspended" (wait a few seconds first)
@@ -108,13 +215,12 @@ nvidia-offload glxinfo -B          # nix shell nixpkgs#mesa-demos
 systemctl status nvidia-powerd     # running; errors about "DC" are expected
 upower -i /org/freedesktop/UPower/devices/battery_BAT1 | grep charge   # enabled, 75% / 80%
 cat /sys/class/power_supply/BAT1/charge_control_end_threshold   # 80
-powerprofilesctl get
-systemctl hibernate                # test with something open
+powerprofilesctl get               # performance when plugged in
+systemctl suspend                  # test with something open
+systemctl hibernate                # same
 ```
 
-The virtual machine network is not started by default. Once, run:
+Also try Wi-Fi, Bluetooth, sound, the external monitor, printing and KDE Connect.
 
-```bash
-virsh -c qemu:///system net-autostart default
-virsh -c qemu:///system net-start default
-```
+There are no snapshots as with Snapper on CachyOS: NixOS can go back to an earlier system
+from the boot menu, but not recover personal files. Set up regular backups of `/home`.

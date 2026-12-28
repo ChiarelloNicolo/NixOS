@@ -69,7 +69,8 @@ Reboot and check `bootctl status`.
 ## Update
 
 ```bash
-sudo nixos-rebuild switch --flake ~/NixOS#vm   # or #laptop
+sudo nixos-rebuild switch --flake ~/NixOS#vm              # virtual machine
+sudo nixos-rebuild switch --flake ~/Repos/NixOS#laptop    # laptop
 ```
 
 ## Keys
