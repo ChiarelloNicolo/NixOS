@@ -11,5 +11,6 @@
     "nix"
     "shell"
     "user"
+    "btop"
   ];
 }
