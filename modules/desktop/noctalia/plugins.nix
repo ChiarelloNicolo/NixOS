@@ -6,6 +6,7 @@
         # phone-connect
         glib # gdbus
         sshfs
+        (python3.withPackages (ps: [ ps.pygobject3 ])) # messaging helper
         # file-search
         jq
         ncdu
