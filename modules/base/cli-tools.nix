@@ -18,7 +18,8 @@
         duf
         sd
         pv
-        tealdeer
       ];
+
+      programs.tealdeer.enable = true;
     };
 }
