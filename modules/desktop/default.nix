@@ -4,6 +4,7 @@
     "apps"
     "audio"
     "bluetooth"
+    "cursor"
     "default-apps"
     "files"
     "fonts"

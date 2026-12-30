@@ -40,10 +40,6 @@
         natural_scroll = true;
       };
       focus.follows_mouse = "sloppy";
-      cursor = {
-        theme = "capitaine-cursors";
-        size = 24;
-      };
     };
     workspaces.back_and_forth = true;
     layout = {
