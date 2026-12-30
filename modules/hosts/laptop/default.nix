@@ -33,6 +33,10 @@ in
     # for over 6 seconds.
     boot.blacklistedKernelModules = [ "psmouse" ];
 
+    # The kernel leaves the IOMMU off by default. It limits which memory devices can
+    # access, against malicious Thunderbolt or PCIe hardware.
+    boot.kernelParams = [ "intel_iommu=on" ];
+
     # Match the desktop: by default the greeter sorts outputs by name, which puts
     # HDMI-A-1 left of eDP-1, and scales the panel to 1.5. Outputs not listed here
     # go to the right with automatic scaling.
