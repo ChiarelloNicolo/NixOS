@@ -45,6 +45,7 @@ in
           jctl = "journalctl -p 3 -xb";
           # Finds the flake through programs.nh.flake; asks for the password by itself.
           rebuild = "nh os switch";
+          cc = "claude";
         };
       };
 
