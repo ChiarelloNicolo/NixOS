@@ -15,6 +15,7 @@
     "plymouth"
     "printing"
     "shell-aliases"
+    "speech"
     "terminal"
     "umbriel"
   ];
