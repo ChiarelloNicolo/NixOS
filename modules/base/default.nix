@@ -9,6 +9,7 @@
     "neovim"
     "networking"
     "nix"
+    "oomd"
     "shell"
     "user"
     "btop"
