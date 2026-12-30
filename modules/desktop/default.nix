@@ -13,7 +13,7 @@
     "keyring"
     "noctalia"
     "plymouth"
-    "printing"
+    # "printing" # unused for now, uncomment to print and scan
     "shell-aliases"
     "speech"
     "terminal"

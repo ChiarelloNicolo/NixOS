@@ -142,7 +142,7 @@ systemctl suspend                  # test with something open
 systemctl hibernate                # same
 ```
 
-Also try Wi-Fi, Bluetooth, sound, the external monitor, printing and KDE Connect.
+Also try Wi-Fi, Bluetooth, sound, the external monitor and KDE Connect.
 
 NixOS can go back to an earlier system from the boot menu, but not recover personal files:
 keep regular backups of `/home`.
