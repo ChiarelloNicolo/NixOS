@@ -3,7 +3,6 @@
     { pkgs, ... }:
     {
       home.packages = with pkgs; [
-        firefox
         keepassxc
         vscode-fhs
         meld

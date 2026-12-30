@@ -5,6 +5,7 @@
     {
       config,
       lib,
+      osConfig,
       pkgs,
       ...
     }:
@@ -12,7 +13,7 @@
     let
       noctalia = lib.getExe config.programs.noctalia.package;
       kitty = lib.getExe config.programs.kitty.package;
-      firefox = lib.getExe pkgs.firefox;
+      firefox = lib.getExe osConfig.programs.firefox.finalPackage;
       luciole = lib.getExe pkgs.luciole;
       btop = lib.getExe pkgs.btop;
       code = lib.getExe pkgs.vscode-fhs;

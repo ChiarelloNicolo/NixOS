@@ -7,6 +7,7 @@
     "cursor"
     "default-apps"
     "files"
+    "firefox"
     "fonts"
     "greeter"
     "kdeconnect"
