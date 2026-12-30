@@ -79,7 +79,8 @@ git remote set-url origin git@github.com:ChiarelloNicolo/NixOS.git
 git status
 ```
 
-The network of the virtual machines is not started by default. Once, run:
+Virtual machines are disabled: uncomment `nixos.virtualisation` in `default.nix` to use them.
+Their network is not started by default. Once, run:
 
 ```bash
 virsh -c qemu:///system net-autostart default

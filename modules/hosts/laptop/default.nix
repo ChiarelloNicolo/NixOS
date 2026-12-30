@@ -11,7 +11,7 @@ in
       nixos.base
       nixos.desktop
       nixos.disk
-      nixos.virtualisation
+      # nixos.virtualisation # unused for now, uncomment to run virtual machines
     ];
 
     networking.hostName = "laptop";
