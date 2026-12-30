@@ -32,6 +32,38 @@
           confirm_region = true;
           save_to_file = false;
         };
+        # Setting this list replaces the defaults, so they are repeated here.
+        session.actions = [
+          {
+            action = "lock";
+            shortcut = "1";
+          }
+          {
+            action = "logout";
+            shortcut = "2";
+          }
+          {
+            action = "lock_and_suspend";
+            shortcut = "3";
+          }
+          # No built-in action; the session is locked by lock_before_suspend.
+          {
+            action = "command";
+            label = "Hibernate";
+            glyph = "hibernate";
+            command = "systemctl hibernate";
+            shortcut = "4";
+          }
+          {
+            action = "reboot";
+            shortcut = "5";
+          }
+          {
+            action = "shutdown";
+            shortcut = "6";
+            variant = "destructive";
+          }
+        ];
       };
     };
   };
