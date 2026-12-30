@@ -69,16 +69,14 @@ Reboot and check `bootctl status`.
 ## Update
 
 ```bash
-sudo nixos-rebuild switch
+nh os switch
 ```
 
-Run it from any directory, or use the `rebuild` alias. The host is the one named like the
-machine. This needs a link to the flake, made once:
+Run it from any directory, without `sudo`, or use the `rebuild` alias. The host is the one
+named like the machine, and the flake is expected in `~/Repos/NixOS`. Old generations are
+deleted weekly, keeping the last 20 days and at least 5.
 
-```bash
-sudo mkdir -p /etc/nixos
-sudo ln -s ~/Repos/NixOS/flake.nix /etc/nixos/flake.nix
-```
+Without `nh`, run `sudo nixos-rebuild switch --flake .` from the repository root.
 
 ## Keys
 

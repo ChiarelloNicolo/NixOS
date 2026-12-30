@@ -70,13 +70,6 @@ unlocked at login.
 Restore the personal files before opening the programs they belong to. Don't restore the
 whole `~/.config`: Home Manager does not overwrite files it finds in the place of its own.
 
-Link the flake to the place where `nixos-rebuild` looks for it:
-
-```bash
-sudo mkdir -p /etc/nixos
-sudo ln -s ~/Repos/NixOS/flake.nix /etc/nixos/flake.nix
-```
-
 The repository was cloned over HTTPS. Once the SSH keys are back, switch it to SSH, and
 commit the hardware configuration if it changed:
 
@@ -103,7 +96,7 @@ stop if signing fails:
 sudo sbctl verify   # /boot/efi/limine/BOOTX64.EFI must be signed
 ```
 
-**If it is not signed, do not continue**: run `sudo nixos-rebuild switch` and check again.
+**If it is not signed, do not continue**: run `nh os switch` and check again.
 Kernels are not signed: Limine checks them by hash.
 
 Reboot into the firmware (`systemctl reboot --firmware-setup`) and put Secure Boot in
