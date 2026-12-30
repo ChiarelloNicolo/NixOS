@@ -5,7 +5,6 @@
     { pkgs, ... }:
     {
       hardware.graphics = {
-        enable32Bit = true;
         extraPackages = with pkgs; [
           intel-media-driver
           vpl-gpu-rt
