@@ -9,4 +9,19 @@
       # Otherwise xdg-open may pick another app that accepts folders, like VS Code.
       xdg.mime.defaultApplications."inode/directory" = "dev.noctalia.luciole.desktop";
     };
+
+  # Luciole's Places sidebar reads these directories from user-dirs.dirs.
+  flake.modules.homeManager.desktop =
+    { config, ... }:
+    {
+      xdg.userDirs = {
+        enable = true;
+        createDirectories = true;
+        projects = "${config.home.homeDirectory}/Repos";
+
+        # Unused: keep them out of the home directory and the sidebar.
+        publicShare = null;
+        templates = null;
+      };
+    };
 }
