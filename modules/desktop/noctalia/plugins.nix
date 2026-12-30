@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.desktop =
+  flake.modules.nixos.noctalia =
     { pkgs, ... }:
     {
       environment.systemPackages = with pkgs; [
@@ -16,7 +16,7 @@
       ];
     };
 
-  flake.modules.homeManager.desktop = {
+  flake.modules.homeManager.noctalia = {
     programs.noctalia.settings = {
       plugin_settings."nightwatch75/file-search".show_hidden = true;
       plugins.enabled = [

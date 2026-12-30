@@ -1,27 +1,21 @@
-# Home Manager as a NixOS module. `homeManager.base` goes to every host,
-# `homeManager.desktop` only to hosts that import `nixos.desktop`.
+# Home Manager as a NixOS module. The groups (`base`, `desktop`) add their own
+# Home Manager modules to the user, see modules/flake/groups.nix.
 { config, inputs, ... }:
 
 let
   inherit (config) owner;
-  inherit (config.flake.modules) homeManager;
 in
 {
-  flake.modules.nixos.base = {
+  flake.modules.nixos.home-manager = {
     imports = [ inputs.home-manager.nixosModules.home-manager ];
 
     home-manager = {
       useGlobalPkgs = true;
       useUserPackages = true;
-      users.${owner.username}.imports = [ homeManager.base ];
     };
   };
 
-  flake.modules.nixos.desktop.home-manager.users.${owner.username}.imports = [
-    homeManager.desktop
-  ];
-
-  flake.modules.homeManager.base = {
+  flake.modules.homeManager.home-manager = {
     home = {
       inherit (owner) username;
       homeDirectory = "/home/${owner.username}";

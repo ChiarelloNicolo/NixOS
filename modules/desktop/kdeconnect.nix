@@ -2,9 +2,9 @@
 { lib, ... }:
 {
   # Opens the firewall ports (TCP and UDP 1714-1764).
-  flake.modules.nixos.desktop.programs.kdeconnect.enable = true;
+  flake.modules.nixos.kdeconnect.programs.kdeconnect.enable = true;
 
-  flake.modules.homeManager.desktop = {
+  flake.modules.homeManager.kdeconnect = {
     services.kdeconnect.enable = true;
 
     # Only used through the plugin, so keep its apps out of the launcher. These

@@ -5,14 +5,14 @@ let
   inherit (config) owner;
 in
 {
-  flake.modules.nixos.base =
+  flake.modules.nixos.shell =
     { pkgs, ... }:
     {
       programs.zsh.enable = true;
       users.users.${owner.username}.shell = pkgs.zsh;
     };
 
-  flake.modules.homeManager.base =
+  flake.modules.homeManager.shell =
     {
       config,
       lib,
@@ -71,12 +71,4 @@ in
         nix-direnv.enable = true;
       };
     };
-
-  flake.modules.homeManager.desktop = { lib, pkgs, ... }: {
-    programs.zsh.shellAliases = {
-      open = lib.getExe' pkgs.xdg-utils "xdg-open";
-      c = lib.getExe' pkgs.wl-clipboard "wl-copy";
-      p = lib.getExe' pkgs.wl-clipboard "wl-paste";
-    };
-  };
 }

@@ -1,7 +1,7 @@
 # Umbriel has no Home Manager module: config.toml is generated from the
 # `umbriel.settings` defined by the files in this directory.
 {
-  flake.modules.nixos.desktop =
+  flake.modules.nixos.umbriel =
     { pkgs, ... }:
     {
       programs.umbriel.enable = true;
@@ -9,7 +9,7 @@
       environment.systemPackages = [ pkgs.capitaine-cursors ];
     };
 
-  flake.modules.homeManager.desktop =
+  flake.modules.homeManager.umbriel =
     {
       config,
       lib,

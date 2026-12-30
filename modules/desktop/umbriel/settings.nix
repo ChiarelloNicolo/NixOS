@@ -1,6 +1,6 @@
 # General behaviour, appearance, input and layout.
 {
-  flake.modules.homeManager.desktop.umbriel.settings = {
+  flake.modules.homeManager.umbriel.umbriel.settings = {
     include = {
       files = [ ];
       optional.files = [

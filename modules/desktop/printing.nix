@@ -5,7 +5,7 @@ let
   inherit (config) owner;
 in
 {
-  flake.modules.nixos.desktop =
+  flake.modules.nixos.printing =
     { pkgs, ... }:
     {
       services.printing = {

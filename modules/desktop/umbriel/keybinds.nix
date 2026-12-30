@@ -1,7 +1,7 @@
 # Programs are referenced by their store path, so a binding cannot point to a
 # program that is not installed.
 {
-  flake.modules.homeManager.desktop =
+  flake.modules.homeManager.umbriel =
     {
       config,
       lib,

@@ -1,6 +1,6 @@
 # Window and layer rules.
 {
-  flake.modules.homeManager.desktop.umbriel.settings = {
+  flake.modules.homeManager.umbriel.umbriel.settings = {
     window_rule = [
       {
         blur = true;

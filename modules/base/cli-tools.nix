@@ -1,6 +1,6 @@
 # Command line and development tools.
 {
-  flake.modules.nixos.base =
+  flake.modules.nixos.cli-tools =
     { pkgs, ... }:
     {
       environment.systemPackages = with pkgs; [
@@ -9,7 +9,7 @@
       ];
     };
 
-  flake.modules.homeManager.base =
+  flake.modules.homeManager.cli-tools =
     { pkgs, ... }:
     {
       home.packages = with pkgs; [

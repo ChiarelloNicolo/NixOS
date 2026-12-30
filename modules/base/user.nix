@@ -4,7 +4,7 @@ let
   inherit (config) owner;
 in
 {
-  flake.modules.nixos.base.users.users.${owner.username} = {
+  flake.modules.nixos.user.users.users.${owner.username} = {
     isNormalUser = true;
     description = owner.name;
     extraGroups = [

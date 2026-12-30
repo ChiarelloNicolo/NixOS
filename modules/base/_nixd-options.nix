@@ -27,7 +27,7 @@ in
   inherit nixos homeManager;
 
   # nixd takes the path of an option from the enclosing function, or from the top of
-  # the file if there is none, as in `flake.modules.nixos.base.services = { }`.
+  # the file if there is none, as in `flake.modules.nixos.audio.services = { }`.
   dendritic = {
     flake.modules = {
       nixos = attrsOf nixos;

@@ -1,0 +1,15 @@
+# Features of every host.
+{
+  groups.base = [
+    "boot"
+    "cli-tools"
+    "git"
+    "home-manager"
+    "locale"
+    "neovim"
+    "networking"
+    "nix"
+    "shell"
+    "user"
+  ];
+}

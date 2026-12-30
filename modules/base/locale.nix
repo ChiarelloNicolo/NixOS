@@ -1,6 +1,6 @@
 # Time zone, language and Italian keyboard.
 {
-  flake.modules.nixos.base = {
+  flake.modules.nixos.locale = {
     time.timeZone = "Europe/Rome";
     i18n.defaultLocale = "en_US.UTF-8";
     i18n.extraLocaleSettings = {

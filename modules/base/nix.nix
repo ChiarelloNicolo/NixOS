@@ -5,7 +5,7 @@ let
   inherit (config) owner;
 in
 {
-  flake.modules.nixos.base = { config, ... }: {
+  flake.modules.nixos.nix = { config, ... }: {
     nixpkgs.config.allowUnfree = true;
 
     nix.settings = {

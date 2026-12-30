@@ -2,7 +2,7 @@
 # ~/.config/mimeapps.list stays writable (Noctalia's default-apps plugin uses it)
 # and takes precedence.
 {
-  flake.modules.nixos.desktop =
+  flake.modules.nixos.default-apps =
     { lib, ... }:
     {
       xdg.mime.defaultApplications = lib.genAttrs [

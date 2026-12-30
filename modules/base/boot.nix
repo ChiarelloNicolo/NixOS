@@ -1,6 +1,6 @@
 # Limine boot loader with Secure Boot, and compressed swap.
 {
-  flake.modules.nixos.base =
+  flake.modules.nixos.boot =
     { pkgs, ... }:
     let
       # The original is 4K: a smaller copy saves space on /boot and loads faster.

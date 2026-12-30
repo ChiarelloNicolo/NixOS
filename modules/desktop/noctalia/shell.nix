@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.desktop = {
+  flake.modules.homeManager.noctalia = {
     programs.noctalia.settings = {
       brightness = {
         enable_ddcutil = true;

@@ -6,7 +6,7 @@ let
   inherit (config) owner;
 in
 {
-  flake.modules.nixos.desktop =
+  flake.modules.nixos.noctalia =
     { pkgs, ... }:
     {
       programs.noctalia = {
@@ -26,7 +26,7 @@ in
       ];
     };
 
-  flake.modules.homeManager.desktop =
+  flake.modules.homeManager.noctalia =
     { pkgs, ... }:
     {
       # The service is started by the NixOS module; this only writes the config.

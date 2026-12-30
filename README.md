@@ -8,19 +8,23 @@ Flake-based NixOS configuration with the Noctalia desktop
 The repository follows the [dendritic pattern](https://github.com/mightyiam/dendritic):
 every `.nix` file under `modules/` is a [flake-parts](https://flake.parts) module,
 imported automatically by [import-tree](https://github.com/denful/import-tree).
-A file holds one feature, with both its NixOS and Home Manager parts.
+A file holds one feature, with both its NixOS and Home Manager parts, in modules named
+after the file (or after the directory, for `noctalia/` and `umbriel/`).
 
-- `modules/flake/`: flake-parts setup, host definitions, owner details, formatter
+- `modules/flake/`: flake-parts setup, host definitions, feature groups, owner
+  details, formatter
 - `modules/base/`: features of every host, including the Limine boot loader with
-  Secure Boot (`nixos.base`, `homeManager.base`)
-- `modules/desktop/`: the desktop (`nixos.desktop`, `homeManager.desktop`)
+  Secure Boot, grouped into `nixos.base` and `homeManager.base` by `default.nix`
+- `modules/desktop/`: the desktop, grouped into `nixos.desktop` and `homeManager.desktop`
+  by `default.nix`
 - `modules/system/`: opt-in features (`disk`, `virtualisation`, `vm-guest`)
 - `modules/hosts/vm/`: QEMU/KVM guest, to test changes
 - `modules/hosts/laptop/`: MSI GF63 Thin 11UC ([installation and hardware guide](modules/hosts/laptop/README.md))
 
-To add a feature, create a file that defines `flake.modules.nixos.<name>` and/or
-`flake.modules.homeManager.<name>`; no import list needs changing when `<name>` is
-`base` or `desktop`. Files and directories starting with `_` are not auto-imported.
+To add a feature, create `<name>.nix`, defining `flake.modules.nixos.<name>` and/or
+`flake.modules.homeManager.<name>`, and add `<name>` to the list in the `default.nix` of
+its group, or to the imports of a host if it is in `modules/system/`. Files and
+directories starting with `_` are not auto-imported.
 Run `git add` on new files, or the flake will not see them.
 
 Claude Code is set up in `CLAUDE.md`, `.mcp.json` (NixOS options and packages) and `.claude/`.

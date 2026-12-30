@@ -1,6 +1,6 @@
 # Luciole file manager; gvfs provides trash, removable and network drives.
 {
-  flake.modules.nixos.desktop =
+  flake.modules.nixos.files =
     { pkgs, ... }:
     {
       environment.systemPackages = [ pkgs.luciole ];
@@ -11,7 +11,7 @@
     };
 
   # Luciole's Places sidebar reads these directories from user-dirs.dirs.
-  flake.modules.homeManager.desktop =
+  flake.modules.homeManager.files =
     { config, ... }:
     {
       xdg.userDirs = {

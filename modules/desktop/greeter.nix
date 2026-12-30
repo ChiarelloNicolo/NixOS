@@ -4,7 +4,7 @@ let
   inherit (config) owner;
 in
 {
-  flake.modules.nixos.desktop =
+  flake.modules.nixos.greeter =
     { pkgs, ... }:
     {
       services.displayManager.noctalia-greeter = {

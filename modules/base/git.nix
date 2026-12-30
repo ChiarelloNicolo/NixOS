@@ -4,13 +4,13 @@ let
   inherit (config) owner;
 in
 {
-  flake.modules.nixos.base =
+  flake.modules.nixos.git =
     { pkgs, ... }:
     {
       environment.systemPackages = [ pkgs.git ];
     };
 
-  flake.modules.homeManager.base = {
+  flake.modules.homeManager.git = {
     programs.git = {
       enable = true;
       settings = {

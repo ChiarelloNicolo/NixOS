@@ -5,9 +5,9 @@
 
 {
   # Shared by all users instead of imported below, so that nixd finds its options.
-  flake.modules.nixos.base.home-manager.sharedModules = [ inputs.nixvim.homeModules.nixvim ];
+  flake.modules.nixos.neovim.home-manager.sharedModules = [ inputs.nixvim.homeModules.nixvim ];
 
-  flake.modules.homeManager.base =
+  flake.modules.homeManager.neovim =
     { lib, pkgs, ... }:
 
     let

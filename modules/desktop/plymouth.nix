@@ -1,6 +1,6 @@
 # Graphical boot splash, which also asks for the LUKS passphrase.
 {
-  flake.modules.nixos.desktop =
+  flake.modules.nixos.plymouth =
     { config, lib, ... }:
     {
       # The default theme (bgrt) keeps the firmware logo on screen and adds a small

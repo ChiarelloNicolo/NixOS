@@ -12,7 +12,8 @@ activation to the user.
 
 Every `.nix` file under `modules/` is a **flake-parts module**, not a NixOS module.
 `import-tree` imports them all, except paths containing `/_`. One file holds one
-feature, with its NixOS and Home Manager parts together:
+feature, with its NixOS and Home Manager parts together, in modules named after the file.
+For example, `foo.nix`:
 
 ```nix
 { config, ... }: # flake-parts arguments
@@ -20,16 +21,19 @@ let
   inherit (config) owner;
 in
 {
-  flake.modules.nixos.desktop = { pkgs, ... }: { /* NixOS options */ };
-  flake.modules.homeManager.desktop = { pkgs, ... }: { /* Home Manager options */ };
+  flake.modules.nixos.foo = { pkgs, ... }: { /* NixOS options */ };
+  flake.modules.homeManager.foo = { pkgs, ... }: { /* Home Manager options */ };
 }
 ```
 
-- Definitions of the same name in different files are merged. `base` reaches every
-  host, `desktop` the hosts that import `nixos.desktop`; new files using these names
-  need no import. Home Manager parts follow their NixOS counterpart automatically.
-- Any other name (`disk`, `virtualisation`, `vm-guest`) is opt-in: add `nixos.<name>` to
-  the `imports` in `modules/hosts/<host>/default.nix`.
+- The files of a directory such as `noctalia/` or `umbriel/` share one module, named after
+  the directory: definitions of the same name are merged.
+- `modules/base/default.nix` and `modules/desktop/default.nix` list the features of the
+  groups `base` (every host) and `desktop` (hosts that import `nixos.desktop`). Add the name
+  of a new feature there, or it has no effect. One entry covers both its NixOS and Home
+  Manager parts: `modules/flake/groups.nix` imports those that exist.
+- Features in `modules/system/` (`disk`, `virtualisation`, `vm-guest`) are opt-in: add
+  `nixos.<name>` to the `imports` in `modules/hosts/<host>/default.nix`.
 - Host-only settings go in `modules/hosts/<host>/`, under
   `configurations.nixos.<host>.module`. A host can be split over several files.
 - The outer `config` is flake-parts', the inner one is NixOS' or Home Manager's. Don't
