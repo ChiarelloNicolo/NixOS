@@ -10,6 +10,7 @@
       '';
     in
     {
+      boot.tmp.cleanOnBoot = true;
       boot.loader = {
         efi.canTouchEfiVariables = true;
         limine = {
