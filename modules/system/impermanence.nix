@@ -92,6 +92,12 @@ in
         };
       };
 
+      # Its default is a file in /var/lib. Without it, logs are never old enough to rotate.
+      services.logrotate.extraArgs = [
+        "--state"
+        "/var/log/logrotate.status"
+      ];
+
       # sudo forgets that it has already shown it.
       security.sudo.extraConfig = "Defaults lecture = never";
 

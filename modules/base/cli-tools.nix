@@ -7,7 +7,11 @@
         wget
         nixfmt
       ];
-      persist.home = [ ".claude" ];
+      persist.home = [
+        ".claude"
+        # Last runs of the persistent user timers, such as the tldr update.
+        ".local/share/systemd"
+      ];
     };
 
   flake.modules.homeManager.cli-tools =

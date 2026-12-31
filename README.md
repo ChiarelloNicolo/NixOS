@@ -96,7 +96,7 @@ the disk. To install a new host, install it without `nixos.impermanence` and the
    sudo cat /passwords/nick   # one line that starts with $y$
    ```
 
-   Use the current password, or the keyring is not unlocked at login.
+   Use the current password, or the keyring asks for the old one at the next login.
 3. Copy the files that move to another place:
 
    ```bash
@@ -118,12 +118,14 @@ back, choose the previous generation in the boot menu: it uses the disk as befor
 
 ### Change the password
 
-`passwd` has no lasting effect. Replace the hash and rebuild, then change the password of the
-login keyring in Seahorse to the same one:
+`passwd` only lasts until the next reboot. Replace the hash and reboot:
 
 ```bash
 sudo sh -c 'umask 077; mkpasswd > /persist/passwords/nick'
+sudo cat /persist/passwords/nick   # one line that starts with $y$
 ```
+
+At the next login the keyring asks for the old password once, then takes the new one.
 
 ## Update
 
