@@ -71,8 +71,13 @@ in
           ];
           users.${owner.username} = {
             directories = config.persist.home;
-            # Otherwise every directory shows up as a drive in the file manager.
-            commonMountOptions = [ "x-gvfs-hide" ];
+            commonMountOptions = [
+              # Otherwise every directory shows up as a drive in the file manager.
+              "x-gvfs-hide"
+              # Allows the trash, off by default on bind mounts. Every directory has its
+              # own, in .Trash-1000, because files can't be moved between mounts.
+              "x-gvfs-trash"
+            ];
           };
         };
       };
