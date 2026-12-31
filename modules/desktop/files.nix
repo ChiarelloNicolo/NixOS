@@ -8,6 +8,17 @@
 
       # Otherwise xdg-open may pick another app that accepts folders, like VS Code.
       xdg.mime.defaultApplications."inode/directory" = "dev.noctalia.luciole.desktop";
+
+      persist.home = [
+        ".config/luciole"
+        "Desktop"
+        "Documents"
+        "Downloads"
+        "Music"
+        "Pictures"
+        "Repos"
+        "Videos"
+      ];
     };
 
   # Luciole's Places sidebar reads these directories from user-dirs.dirs.

@@ -20,6 +20,17 @@ in
       hardware.i2c.enable = true;
       users.users.${owner.username}.extraGroups = [ "i2c" ];
 
+      persist = {
+        directories = [ "/var/lib/upower" ];
+        # Settings changed in its window, plugins, clipboard and notification history.
+        home = [
+          {
+            directory = ".local/state/noctalia";
+            mode = "0700";
+          }
+        ];
+      };
+
       environment.systemPackages = with pkgs; [
         adw-gtk3
         ddcutil

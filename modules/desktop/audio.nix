@@ -6,5 +6,7 @@
       pulse.enable = true;
     };
     security.rtkit.enable = true;
+    # Volume levels and default devices.
+    persist.home = [ ".local/state/wireplumber" ];
   };
 }

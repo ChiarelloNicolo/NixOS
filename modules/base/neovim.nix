@@ -5,7 +5,13 @@
 
 {
   # Shared by all users instead of imported below, so that nixd finds its options.
-  flake.modules.nixos.neovim.home-manager.sharedModules = [ inputs.nixvim.homeModules.nixvim ];
+  flake.modules.nixos.neovim = {
+    home-manager.sharedModules = [ inputs.nixvim.homeModules.nixvim ];
+    persist.home = [
+      ".local/share/nvim"
+      ".local/state/nvim"
+    ];
+  };
 
   flake.modules.homeManager.neovim =
     { lib, pkgs, ... }:

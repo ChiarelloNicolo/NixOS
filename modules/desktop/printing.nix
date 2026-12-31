@@ -18,6 +18,7 @@ in
         cups-pdf.enable = true;
       };
       programs.system-config-printer.enable = true;
+      persist.directories = [ "/var/lib/cups" ];
 
       # Discovery of network printers and scanners (mDNS).
       services.avahi = {

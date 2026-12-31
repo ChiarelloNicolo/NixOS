@@ -32,8 +32,12 @@ in
   groups `base` (every host) and `desktop` (hosts that import `nixos.desktop`). Add the name
   of a new feature there, or it has no effect. One entry covers both its NixOS and Home
   Manager parts: `modules/flake/groups.nix` imports those that exist.
-- Features in `modules/system/` (`disk`, `virtualisation`, `vm-guest`) are opt-in: add
+- Features in `modules/system/` (`disk`, `impermanence`, `virtualisation`, `vm-guest`) are opt-in: add
   `nixos.<name>` to the `imports` in `modules/hosts/<host>/default.nix`.
+- On hosts with `nixos.impermanence` everything else is deleted at reboot, so a feature that
+  keeps state lists it in `persist.directories` or `persist.home` (`modules/base/persist.nix`).
+  Give the real `mode`, `user` and `group`: they are applied at every boot. Programs that
+  replace a file by renaming need its whole directory listed.
 - Host-only settings go in `modules/hosts/<host>/`, under
   `configurations.nixos.<host>.module`. A host can be split over several files.
 - The outer `config` is flake-parts', the inner one is NixOS' or Home Manager's. Don't

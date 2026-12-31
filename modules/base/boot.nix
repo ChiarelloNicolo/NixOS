@@ -47,6 +47,9 @@
         };
       };
       environment.systemPackages = [ pkgs.sbctl ];
+      # Without the enrolled keys, the next rebuild would sign Limine with new ones and the
+      # firmware would refuse it.
+      persist.directories = [ "/var/lib/sbctl" ];
 
       # Compressed RAM swap, used before the disk swap declared in disk.nix.
       zramSwap.enable = true;

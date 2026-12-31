@@ -10,6 +10,11 @@ in
     {
       programs.zsh.enable = true;
       users.users.${owner.username}.shell = pkgs.zsh;
+      persist.home = [
+        ".local/share/direnv"
+        ".local/share/zoxide"
+        ".local/state/zsh"
+      ];
     };
 
   flake.modules.homeManager.shell =

@@ -7,6 +7,7 @@
         wget
         nixfmt
       ];
+      persist.home = [ ".claude" ];
     };
 
   flake.modules.homeManager.cli-tools =

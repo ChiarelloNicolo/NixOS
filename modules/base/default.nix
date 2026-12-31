@@ -10,6 +10,7 @@
     "networking"
     "nix"
     "oomd"
+    "persist"
     "shell"
     "user"
     "btop"

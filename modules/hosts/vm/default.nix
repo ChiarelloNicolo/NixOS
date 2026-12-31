@@ -12,6 +12,7 @@ in
       nixos.base
       nixos.desktop
       nixos.disk
+      nixos.impermanence
       nixos.vm-guest
     ];
 

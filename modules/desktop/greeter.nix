@@ -19,5 +19,13 @@ in
         # Lets Noctalia sync its appearance to the greeter without a password.
         passwordlessSyncUsers = [ owner.username ];
       };
+      persist.directories = [
+        {
+          directory = "/var/lib/noctalia-greeter";
+          user = "greeter";
+          group = "greeter";
+          mode = "0750";
+        }
+      ];
     };
 }

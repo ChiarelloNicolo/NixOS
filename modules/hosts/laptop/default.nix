@@ -38,6 +38,14 @@ in
       smartd.enable = true;
     };
 
+    persist.directories = [
+      {
+        directory = "/var/lib/fwupd";
+        user = "fwupd-refresh";
+        group = "fwupd-refresh";
+      }
+    ];
+
     system.stateVersion = "26.11";
   };
 }

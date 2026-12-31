@@ -16,6 +16,8 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # No release tags yet.
+    preservation.url = "github:nix-community/preservation";
     nixvim = {
       url = "github:nix-community/nixvim";
       inputs = {

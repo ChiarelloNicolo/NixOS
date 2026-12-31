@@ -2,7 +2,11 @@
 { lib, ... }:
 {
   # Opens the firewall ports (TCP and UDP 1714-1764).
-  flake.modules.nixos.kdeconnect.programs.kdeconnect.enable = true;
+  flake.modules.nixos.kdeconnect = {
+    programs.kdeconnect.enable = true;
+    # Paired devices.
+    persist.home = [ ".config/kdeconnect" ];
+  };
 
   flake.modules.homeManager.kdeconnect = {
     services.kdeconnect.enable = true;

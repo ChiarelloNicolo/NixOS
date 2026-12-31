@@ -17,7 +17,7 @@ after the file (or after the directory, for `noctalia/` and `umbriel/`).
   Secure Boot, grouped into `nixos.base` and `homeManager.base` by `default.nix`
 - `modules/desktop/`: the desktop, grouped into `nixos.desktop` and `homeManager.desktop`
   by `default.nix`
-- `modules/system/`: opt-in features (`disk`, `virtualisation`, `vm-guest`)
+- `modules/system/`: opt-in features (`disk`, `impermanence`, `virtualisation`, `vm-guest`)
 - `modules/hosts/vm/`: QEMU/KVM guest, to test changes
 - `modules/hosts/laptop/`: MSI GF63 Thin 11UC ([installation and hardware guide](modules/hosts/laptop/README.md))
 
@@ -69,6 +69,61 @@ sudo sbctl enroll-keys --microsoft   # only if it is
 ```
 
 Reboot and check `bootctl status`.
+
+## Impermanence
+
+With `nixos.impermanence`, enabled on `vm`, `/` is a tmpfs that starts empty at every boot.
+The encrypted disk is mounted at `/persist`, and only the directories that the features
+list in `persist.directories` (system) and `persist.home` (relative to the home) are mounted
+back from it. `~/.cache` is kept on disk too, but files unused for 30 days are deleted.
+
+To see what the next reboot will delete:
+
+```bash
+sudo find / -xdev -type f
+```
+
+### Convert a host
+
+No reinstallation is needed: the partitions don't change. **Don't run disko**, it would wipe
+the disk. To install a new host, install it without `nixos.impermanence` and then convert it.
+
+1. Back up the personal files and `/var/lib/sbctl`, and have the LUKS passphrase at hand.
+2. Save the password hash. **Without this file nobody can log in**:
+
+   ```bash
+   sudo sh -c 'umask 077; mkdir -p /passwords; mkpasswd > /passwords/nick'
+   sudo cat /passwords/nick   # one line that starts with $y$
+   ```
+
+   Use the current password, or the keyring is not unlocked at login.
+3. Copy the files that move to another place:
+
+   ```bash
+   mkdir -p ~/.local/state/zsh ~/.claude
+   cp ~/.zsh_history ~/.local/state/zsh/history
+   cp ~/.claude.json ~/.claude/.claude.json   # if it exists
+   ```
+
+4. Add `nixos.impermanence` to the imports of the host, then install the new generation
+   **for the next boot** and restart. `switch` can't replace a mounted root:
+
+   ```bash
+   sudo nixos-rebuild boot --flake .#<host>
+   reboot
+   ```
+
+If something is missing, it is still in `/persist`, for example in `/persist/home/nick`. To go
+back, choose the previous generation in the boot menu: it uses the disk as before.
+
+### Change the password
+
+`passwd` has no lasting effect. Replace the hash and rebuild, then change the password of the
+login keyring in Seahorse to the same one:
+
+```bash
+sudo sh -c 'umask 077; mkpasswd > /persist/passwords/nick'
+```
 
 ## Update
 
