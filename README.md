@@ -20,6 +20,7 @@ after the file (or after the directory, for `noctalia/` and `umbriel/`).
 - `modules/system/`: opt-in features (`disk`, `impermanence`, `virtualisation`, `vm-guest`)
 - `modules/hosts/vm/`: QEMU/KVM guest, to test changes
 - `modules/hosts/laptop/`: MSI GF63 Thin 11UC ([installation and hardware guide](modules/hosts/laptop/README.md))
+- `scripts/`: encrypted backup, and preparation of a host for impermanence
 
 To add a feature, create `<name>.nix`, defining `flake.modules.nixos.<name>` and/or
 `flake.modules.homeManager.<name>`, and add `<name>` to the list in the `default.nix` of
@@ -88,24 +89,24 @@ sudo find / -xdev -type f
 No reinstallation is needed: the partitions don't change. **Don't run disko**, it would wipe
 the disk. To install a new host, install it without `nixos.impermanence` and then convert it.
 
-1. Back up the personal files and `/var/lib/sbctl`, and have the LUKS passphrase at hand.
-2. Save the password hash. **Without this file nobody can log in**:
+1. Close the browser and the editor, then back up the home, the system state and the LUKS
+   headers to one encrypted file in `~/Downloads`. Copy it to another device or to the cloud,
+   and have the LUKS passphrase at hand:
 
    ```bash
-   sudo sh -c 'umask 077; mkdir -p /passwords; mkpasswd > /passwords/nick'
-   sudo cat /passwords/nick   # one line that starts with $y$
+   scripts/backup.sh
    ```
 
-   Use the current password, or the keyring asks for the old one at the next login.
-3. Copy the files that move to another place:
+   It leaves out caches, ISO images, logs and the disks of virtual machines. The commands to
+   restore it are at the top of the script.
+2. Save the password hash in `/passwords/nick` and copy the files that move to another place.
+   **Without the hash nobody can log in.** Do it last, with Claude Code closed:
 
    ```bash
-   mkdir -p ~/.local/state/zsh ~/.claude
-   cp ~/.zsh_history ~/.local/state/zsh/history
-   cp ~/.claude.json ~/.claude/.claude.json   # if it exists
+   scripts/prepare-impermanence.sh
    ```
 
-4. Add `nixos.impermanence` to the imports of the host, then install the new generation
+3. Add `nixos.impermanence` to the imports of the host, then install the new generation
    **for the next boot** and restart. `switch` can't replace a mounted root:
 
    ```bash
