@@ -10,8 +10,9 @@
       boot.extraModulePackages = [ config.boot.kernelPackages.msi-ec ];
       boot.kernelModules = [ "msi-ec" ];
 
-      # Charge limit through UPower (75-80% by default): it starts charging below 75%
-      # and stops at 80%. Enabled again at every boot and after resume.
+      # Charge limit through UPower: it starts charging below 70% and stops at 80%, the
+      # defaults of UPower's hardware database (CHARGE_LIMIT in 60-upower-battery.hwdb).
+      # Enabled again at every boot and after resume.
       systemd.services.battery-charge-limit = {
         description = "Enable the UPower battery charge limit";
         wantedBy = [ "multi-user.target" ];

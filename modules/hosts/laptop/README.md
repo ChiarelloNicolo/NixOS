@@ -143,7 +143,7 @@ refuse; enter the passphrase and enroll again with `--wipe-slot=tpm2`.
 cat /sys/bus/pci/devices/0000:01:00.0/power/runtime_status
 nvidia-offload glxinfo -B          # nix shell nixpkgs#mesa-demos
 systemctl status nvidia-powerd     # running; errors about "DC" are expected
-upower -i /org/freedesktop/UPower/devices/battery_BAT1 | grep charge   # enabled, 75% / 80%
+upower -i /org/freedesktop/UPower/devices/battery_BAT1 | grep charge   # enabled, 70% / 80% (UPower defaults)
 cat /sys/class/power_supply/BAT1/charge_control_end_threshold   # 80
 powerprofilesctl get               # performance when plugged in
 systemctl suspend                  # test with something open
