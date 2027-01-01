@@ -28,6 +28,8 @@ in
       programs.zsh = {
         enable = true;
         autocd = true;
+        # Zsh replaces the file when it saves it, so its whole directory must be kept.
+        history.path = "${config.xdg.stateHome}/zsh/history";
         autosuggestion.enable = true;
         syntaxHighlighting.enable = true;
         historySubstringSearch.enable = true;

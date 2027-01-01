@@ -5,6 +5,9 @@ let
 in
 {
   flake.modules.nixos.user = {
+    # `passwd` replaces /etc/shadow, so that file can't be kept. The hash is not in this
+    # repository, which is public: see README.md. Without it nobody can log in.
+    users.mutableUsers = false;
     users.users.${owner.username} = {
       isNormalUser = true;
       description = owner.name;
@@ -14,9 +17,7 @@ in
         "video"
         "audio"
       ];
-      # Change with `passwd` after the first login. Hosts with impermanence use a hash
-      # file instead.
-      initialPassword = "changeme";
+      hashedPasswordFile = "/persist/passwords/${owner.username}";
     };
     persist.home = [
       {

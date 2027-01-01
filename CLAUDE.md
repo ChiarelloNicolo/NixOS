@@ -32,10 +32,10 @@ in
   groups `base` (every host) and `desktop` (hosts that import `nixos.desktop`). Add the name
   of a new feature there, or it has no effect. One entry covers both its NixOS and Home
   Manager parts: `modules/flake/groups.nix` imports those that exist.
-- Features in `modules/system/` (`disk`, `impermanence`, `virtualisation`, `vm-guest`) are opt-in: add
-  `nixos.<name>` to the `imports` in `modules/hosts/<host>/default.nix`.
-- On hosts with `nixos.impermanence` everything else is deleted at reboot, so a feature that
-  keeps state lists it in `persist.directories` or `persist.home` (`modules/base/persist.nix`).
+- Features in `modules/system/` (`virtualisation`, `vm-guest`) are opt-in: add `nixos.<name>`
+  to the `imports` in `modules/hosts/<host>/default.nix`.
+- `/` is a tmpfs: everything not listed is deleted at reboot, so a feature that keeps state
+  lists it in `persist.directories` or `persist.home` (`modules/base/impermanence.nix`).
   Give the real `mode`, `user` and `group`: they are applied at every boot. Programs that
   replace a file by renaming need its whole directory listed.
 - Host-only settings go in `modules/hosts/<host>/`, under
@@ -44,7 +44,7 @@ in
   shadow the outer one if you still need it: bind what you use in a `let`, as above.
 - There is no `specialArgs`. Flake inputs come from the outer `inputs` argument, user
   details from `config.owner` (`modules/flake/owner.nix`); don't hardcode `nick`.
-- Import third-party modules in the feature that uses them (see `modules/system/disk.nix`).
+- Import third-party modules in the feature that uses them (see `modules/base/disk.nix`).
 
 ## Rules
 
@@ -55,7 +55,7 @@ in
   or edit the lock unless asked.
 - Take packages from nixpkgs. Add a flake input only if nixpkgs has no usable package or
   module, prefer a release tag to a development branch, and make it follow `nixpkgs`.
-- `modules/system/disk.nix`, `modules/base/boot.nix` and the LUKS/TPM settings can make a
+- `modules/base/disk.nix`, `modules/base/boot.nix` and the LUKS/TPM settings can make a
   machine unbootable or wipe it. Explain the effect and ask before changing them.
 - The repository is public: no secrets, keys or password hashes.
 - Comments explain why, not what. Most files start with a one-line summary.

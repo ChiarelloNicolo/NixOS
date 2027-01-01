@@ -39,13 +39,6 @@ lspci -D | grep -E 'VGA|3D'      # 0000:00:02.0 Intel, 0000:01:00.0 NVIDIA
 
 If they differ, correct `default.nix` (disk) or `graphics.nix` (GPU) before continuing.
 
-Remove impermanence for the installation: it needs a password file, or nobody can log in.
-Once everything works, [enable it again](../../../README.md#convert-a-host).
-
-```bash
-sed -i '/nixos.impermanence/d' modules/hosts/laptop/default.nix
-```
-
 **The next command wipes the disk.** It asks for a passphrase for swap and one for root:
 use the same one.
 
@@ -53,29 +46,38 @@ use the same one.
 nix run github:nix-community/disko/latest -- --mode destroy,format,mount --flake .#laptop
 ```
 
+Choose the login password. It is asked only once, and **without this file nobody can log in**.
+To restore an old keyring, choose the password it was created with, or it is not unlocked at
+login.
+
+```bash
+mkdir -m 700 /mnt/persist/passwords
+mkpasswd > /mnt/persist/passwords/nick
+cat /mnt/persist/passwords/nick   # one line that starts with $y$
+```
+
 ```bash
 nixos-generate-config --no-filesystems --root /mnt --show-hardware-config \
   > modules/hosts/laptop/_hardware-configuration.nix
 git add .
-nixos-install --flake .#laptop
+nixos-install --no-root-passwd --flake .#laptop
 ```
 
 Copy the repository to its final place and reboot without the USB stick:
 
 ```bash
-mkdir -p /mnt/home/nick/Repos && cp -r /tmp/cfg /mnt/home/nick/Repos/NixOS
-nixos-enter --root /mnt -c 'chown -R nick:users /home/nick'
+mkdir -p /mnt/persist/home/nick/Repos && cp -r /tmp/cfg /mnt/persist/home/nick/Repos/NixOS
+nixos-enter --root /mnt -c 'chown -R nick:users /persist/home/nick'
 reboot
 ```
 
 ## 2. First boot
 
-Log in as `nick` with password `changeme`, open a terminal (`Super+Return`) and run
-`passwd`. To restore an old keyring, choose the password it was created with, or it is not
-unlocked at login.
+Log in as `nick` and open a terminal (`Super+Return`).
 
-Restore the personal files before opening the programs they belong to. Don't restore the
-whole `~/.config`: Home Manager does not overwrite files it finds in the place of its own.
+Restore the personal files before opening the programs they belong to, and only into the
+directories that are kept: anything else in the home is
+[deleted at reboot](../../../README.md#impermanence).
 
 The repository was cloned over HTTPS. Once the SSH keys are back, switch it to SSH, and
 commit the hardware configuration if it changed:
@@ -153,4 +155,4 @@ systemctl hibernate                # same
 Also try Wi-Fi, Bluetooth, sound, the external monitor and KDE Connect.
 
 NixOS can go back to an earlier system from the boot menu, but not recover personal files:
-keep regular backups of `/home`.
+keep regular backups of `/persist`, except `/persist/nix`.

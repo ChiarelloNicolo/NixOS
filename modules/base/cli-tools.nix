@@ -15,8 +15,11 @@
     };
 
   flake.modules.homeManager.cli-tools =
-    { pkgs, ... }:
+    { config, pkgs, ... }:
     {
+      # Keeps .claude.json in ~/.claude too. In the home it would be lost at reboot.
+      home.sessionVariables.CLAUDE_CONFIG_DIR = "${config.home.homeDirectory}/.claude";
+
       home.packages = with pkgs; [
         claude-code
         fd

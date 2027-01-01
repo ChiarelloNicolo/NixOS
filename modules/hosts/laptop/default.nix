@@ -9,8 +9,6 @@ in
       ./_hardware-configuration.nix
       nixos.base
       nixos.desktop
-      nixos.disk
-      nixos.impermanence
       nixos.virtualisation
     ];
 
