@@ -14,7 +14,12 @@
   };
 
   flake.modules.homeManager.neovim =
-    { lib, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
 
     let
       # Plugins of LazyVim and its extras, under the names lazy.nvim expects.
@@ -96,6 +101,13 @@
     in
     {
       home.sessionVariables.EDITOR = "nvim";
+
+      # Neovim recompiles a Lua file only if its size or date changes. Files from the Nix
+      # store all have the same date, and a new store path in them has the same length, so
+      # the old version would stay in use, with paths that may have been deleted.
+      home.activation.clearNeovimLuaCache = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+        run rm -rf ${lib.escapeShellArg "${config.xdg.cacheHome}/nvim/luac"}
+      '';
 
       programs.nixvim = {
         enable = true;
