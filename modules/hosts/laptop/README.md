@@ -88,7 +88,7 @@ git remote set-url origin git@github.com:ChiarelloNicolo/NixOS.git
 git status
 ```
 
-Virtual machines are disabled: uncomment `nixos.virtualisation` in `default.nix` to use them.
+Virtual machines are enabled by `nixos.virtualisation` in `default.nix`.
 Their network is not started by default. Once, run:
 
 ```bash
