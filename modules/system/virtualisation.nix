@@ -13,5 +13,11 @@ in
     persist.directories = [ "/var/lib/libvirt" ];
 
     users.users.${owner.username}.extraGroups = [ "libvirtd" ];
+
+    # virt-manager keeps its connections in dconf, which impermanence doesn't preserve.
+    home-manager.users.${owner.username}.dconf.settings."org/virt-manager/virt-manager/connections" = {
+      autoconnect = [ "qemu:///system" ];
+      uris = [ "qemu:///system" ];
+    };
   };
 }
