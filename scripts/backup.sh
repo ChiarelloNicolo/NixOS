@@ -40,7 +40,7 @@ for name in root swap; do
   sudo cryptsetup luksHeaderBackup "/dev/disk/by-partlabel/disk-main-$name" \
     --header-backup-file "$tmp/disk/luks-header-$name.img"
 done
-disk=$(lsblk -no PKNAME "$(realpath /dev/disk/by-partlabel/disk-main-root)" | head -n 1)
+disk=$(lsblk -dno PKNAME "$(realpath /dev/disk/by-partlabel/disk-main-root)")
 sudo sfdisk --dump "/dev/$disk" | sudo tee "$tmp/disk/partitions.sfdisk" >/dev/null
 
 paths=(etc root var/lib "$home")
