@@ -126,6 +126,7 @@
           marksman
           nixd
           nixfmt
+          nodejs-slim # runs the server of markdown-preview.nvim
           ripgrep
           shellcheck
           shfmt
@@ -187,6 +188,9 @@
             { "mason-org/mason.nvim", enabled = false },
             { "mason-org/mason-lspconfig.nvim", enabled = false },
             { "nvim-treesitter/nvim-treesitter", opts = { install_dir = "${parsers}" } },
+            -- The build step downloads a server into the plugin, which is read-only here.
+            -- Without it, the plugin runs its own with node, from extraPackages.
+            { "iamcco/markdown-preview.nvim", build = false },
             -- nixd instead of LazyVim's nil: it also completes packages and options.
             {
               "neovim/nvim-lspconfig",
