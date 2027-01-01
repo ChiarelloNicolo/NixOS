@@ -39,6 +39,13 @@ lspci -D | grep -E 'VGA|3D'      # 0000:00:02.0 Intel, 0000:01:00.0 NVIDIA
 
 If they differ, correct `default.nix` (disk) or `graphics.nix` (GPU) before continuing.
 
+Remove impermanence for the installation: it needs a password file, or nobody can log in.
+Once everything works, [enable it again](../../../README.md#convert-a-host).
+
+```bash
+sed -i '/nixos.impermanence/d' modules/hosts/laptop/default.nix
+```
+
 **The next command wipes the disk.** It asks for a passphrase for swap and one for root:
 use the same one.
 

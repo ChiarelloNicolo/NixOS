@@ -46,6 +46,7 @@ loadkeys it
 export NIX_CONFIG="experimental-features = nix-command flakes"
 nix-shell -p git
 git clone https://github.com/ChiarelloNicolo/NixOS /tmp/cfg && cd /tmp/cfg
+sed -i '/nixos.impermanence/d' modules/hosts/vm/default.nix   # see below
 
 nix run github:nix-community/disko/latest -- --mode destroy,format,mount --flake .#vm
 nixos-generate-config --no-filesystems --root /mnt --show-hardware-config \
@@ -58,6 +59,9 @@ reboot
 ```
 
 Log in as `nick` with password `changeme`, then run `passwd`.
+
+Impermanence is removed for the installation because it needs a password file, or nobody can
+log in. To enable it again, see [Convert a host](#convert-a-host).
 
 ### Secure Boot in the VM
 
@@ -73,8 +77,8 @@ Reboot and check `bootctl status`.
 
 ## Impermanence
 
-With `nixos.impermanence`, enabled on `vm`, `/` is a tmpfs that starts empty at every boot.
-The encrypted disk is mounted at `/persist`, and only the directories that the features
+With `nixos.impermanence`, enabled on both hosts, `/` is a tmpfs that starts empty at every
+boot. The encrypted disk is mounted at `/persist`, and only the directories that the features
 list in `persist.directories` (system) and `persist.home` (relative to the home) are mounted
 back from it. `~/.cache` is kept on disk too, but files unused for 30 days are deleted.
 
@@ -119,7 +123,7 @@ back, choose the previous generation in the boot menu: it uses the disk as befor
 
 ### Change the password
 
-`passwd` only lasts until the next reboot. Replace the hash and reboot:
+`passwd` needs `sudo` and only lasts until the next reboot. Replace the hash and reboot:
 
 ```bash
 sudo sh -c 'umask 077; mkpasswd > /persist/passwords/nick'
